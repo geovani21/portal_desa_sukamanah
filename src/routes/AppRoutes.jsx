@@ -21,6 +21,7 @@ import AdminWarga from "../pages/admin/AdminWarga";
 import AdminAparat from "../pages/admin/AdminAparat";
 import AdminLaporan from "../pages/admin/AdminLaporan";
 import AdminUmkm from "../pages/admin/AdminUmkm";
+import AdminBerita from "../pages/admin/AdminBerita";
 
 const AppRoutes = () => {
   const location = useLocation();
@@ -119,6 +120,7 @@ const AppRoutes = () => {
           <Route path="aparat" element={<AdminAparat />} />
           <Route path="laporan" element={<AdminLaporan />} />
           <Route path="umkm" element={<AdminUmkm />} />
+          <Route path="berita" element={<AdminBerita />} />
         </Route>
       </Routes>
     </AnimatePresence>

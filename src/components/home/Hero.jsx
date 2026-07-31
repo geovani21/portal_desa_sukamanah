@@ -13,7 +13,7 @@ const Hero = () => {
     subtitle:
       "Portal resmi yang menyediakan informasi desa, pelayanan publik, berita, statistik penduduk, UMKM lokal, CCTV publik, dan pengajuan dokumen desa.",
     backgroundImage:
-      "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=1920&q=80",
+      "https://www.hiti.or.id/storage/2025/04/sawah_2.jpg",
     stats: [
       { label: "Warga", value: "5.840+", color: "green" },
       { label: "UMKM", value: "80+", color: "blue" },
@@ -23,7 +23,7 @@ const Hero = () => {
       name: "CCTV Utama Krajan RW 01",
       location: "Gerbang Utama & Akses Masuk RW 01",
       status: "online",
-      thumbnail: "https://images.unsplash.com/photo-1577083552431-6e5fd01988ec?w=800&h=600&fit=crop&crop=center",
+      thumbnail: "https://images.unsplash.com/photo-1473163928189-364b2c4e1135?w=800&h=600&fit=crop&crop=center",
     },
   };
 

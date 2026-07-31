@@ -2,13 +2,14 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Search, Users, Phone, ShieldCheck, BadgeCheck } from "lucide-react";
 import { useTheme } from "../../context/ThemeContext";
-import { initialAparatData } from "../../data/adminData";
+import { getInitialAparatData } from "../../data/adminData";
 
 const AparatList = () => {
   const { isDark } = useTheme();
   const [searchTerm, setSearchTerm] = useState("");
+  const aparatData = getInitialAparatData();
 
-  const filteredAparat = initialAparatData.filter((item) => {
+  const filteredAparat = aparatData.filter((item) => {
     return (
       item.nama.toLowerCase().includes(searchTerm.toLowerCase()) ||
       item.jabatan.toLowerCase().includes(searchTerm.toLowerCase())
@@ -43,7 +44,7 @@ const AparatList = () => {
         >
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold mb-3 border bg-emerald-500/10 border-emerald-500/30 text-emerald-500">
             <ShieldCheck className="w-3.5 h-3.5" />
-            <span>Pemerintahan Desa Terstruktur ({initialAparatData.length} Aparat Desa)</span>
+            <span>Pemerintahan Desa Terstruktur ({aparatData.length} Aparat Desa)</span>
           </div>
 
           <h1 className={`text-2xl md:text-3xl lg:text-4xl font-bold mb-3 ${isDark ? "text-white" : "text-gray-900"}`}>

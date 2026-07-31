@@ -3,19 +3,21 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
 import { User, ChevronRight, X, ExternalLink, MessageCircle } from "lucide-react";
 import { useTheme } from "../../context/ThemeContext";
-import { umkmDataList } from "../../data/umkmData";
+import { getInitialUmkmData } from "../../data/umkmData";
 
 const UmkmUnggulan = () => {
   const { isDark } = useTheme();
 
-  const categories = ["Semua", ...new Set(umkmDataList.map((item) => item.category))];
+  const approvedUmkmList = getInitialUmkmData().filter(item => item.status === "Disetujui");
+
+  const categories = ["Semua", ...new Set(approvedUmkmList.map((item) => item.category))];
   const [activeCategory, setActiveCategory] = useState("Semua");
   const [selectedUmkm, setSelectedUmkm] = useState(null);
 
   const filteredUmkm =
     activeCategory === "Semua"
-      ? umkmDataList
-      : umkmDataList.filter((item) => item.category === activeCategory);
+      ? approvedUmkmList
+      : approvedUmkmList.filter((item) => item.category === activeCategory);
 
   const cardVariants = {
     hidden: { opacity: 0, y: 30 },

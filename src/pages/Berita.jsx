@@ -2,17 +2,18 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { CalendarDays, User, Search, Eye, X, BookOpen, Newspaper } from "lucide-react";
 import { useTheme } from "../context/ThemeContext";
-import { beritaDataList } from "../data/beritaData";
+import { getInitialBeritaData } from "../data/beritaData";
 
 const Berita = () => {
+  const [beritaList] = useState(getInitialBeritaData());
   const [searchTerm, setSearchTerm] = useState("");
   const [activeCategory, setActiveCategory] = useState("Semua");
   const [selectedBerita, setSelectedBerita] = useState(null);
   const { isDark } = useTheme();
 
-  const categories = ["Semua", ...new Set(beritaDataList.map((item) => item.category))];
+  const categories = ["Semua", ...new Set(beritaList.map((item) => item.category))];
 
-  const filteredBerita = beritaDataList.filter((item) => {
+  const filteredBerita = beritaList.filter((item) => {
     const matchesSearch =
       item.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
       item.summary.toLowerCase().includes(searchTerm.toLowerCase());

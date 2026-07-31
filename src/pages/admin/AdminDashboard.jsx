@@ -11,18 +11,22 @@ import {
   TrendingUp,
   ShieldCheck,
   Activity,
-  Heart
+  Heart,
+  Newspaper
 } from "lucide-react";
-import { initialWargaData, initialLaporanData, initialUmkmAdminData } from "../../data/adminData";
+import { getInitialWargaData, getInitialLaporanData } from "../../data/adminData";
+import { getInitialUmkmData } from "../../data/umkmData";
+import { getInitialBeritaData } from "../../data/beritaData";
 import { cctvDataList } from "../../data/villageMapData";
 import { exportToCSV } from "../../utils/exportCsv";
 
 const AdminDashboard = () => {
-  const [wargaList] = useState(initialWargaData);
-  const [laporanList] = useState(initialLaporanData);
-  const [umkmList] = useState(initialUmkmAdminData);
+  const [wargaList] = useState(getInitialWargaData());
+  const [laporanList] = useState(getInitialLaporanData());
+  const [umkmList] = useState(getInitialUmkmData());
+  const [beritaList] = useState(getInitialBeritaData());
 
-  const totalPenduduk = 5840;
+  const totalPenduduk = wargaList.length;
   const cctvAktif = cctvDataList.length; // 5 Kamera CCTV Live
 
   const maleCount = wargaList.filter((w) => w.gender === "Laki-laki").length;
@@ -42,6 +46,7 @@ const AdminDashboard = () => {
       { Kategori: "Total UMKM Active", Jumlah: umkmList.length },
       { Kategori: "Total Laporan Masuk", Jumlah: laporanList.length },
       { Kategori: "CCTV Pemantauan Live", Jumlah: cctvAktif },
+      { Kategori: "Total Artikel Berita", Jumlah: beritaList.length },
     ]);
   };
 
@@ -68,7 +73,7 @@ const AdminDashboard = () => {
       </div>
 
       {/* Stats Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         {/* Stat 1 */}
         <motion.div
           initial={{ opacity: 0, y: 15 }}
@@ -144,6 +149,26 @@ const AdminDashboard = () => {
           <p className="text-[11px] text-cyan-400 mt-1 flex items-center gap-1 font-semibold">
             <CheckCircle className="w-3 h-3" />
             <span>100% Online Siaran RW 01-05</span>
+          </p>
+        </motion.div>
+
+        {/* Stat 5 */}
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.4 }}
+          className="bg-slate-900 border border-slate-800 rounded-2xl p-5"
+        >
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-semibold text-slate-400">Publikasi Berita</span>
+            <div className="w-10 h-10 bg-indigo-500/10 border border-indigo-500/30 rounded-xl flex items-center justify-center text-indigo-400">
+              <Newspaper className="w-5 h-5" />
+            </div>
+          </div>
+          <p className="text-2xl font-black text-white mt-3">{beritaList.length} Artikel</p>
+          <p className="text-[11px] text-indigo-400 mt-1 flex items-center gap-1 font-semibold">
+            <CheckCircle className="w-3 h-3" />
+            <span>Terbit di Portal Publik</span>
           </p>
         </motion.div>
       </div>

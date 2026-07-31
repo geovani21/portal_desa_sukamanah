@@ -7,9 +7,10 @@ import {
   FileCheck, Activity, Award, Calendar, CheckCircle2, RefreshCw
 } from "lucide-react";
 import { useTheme } from "../context/ThemeContext";
-import { initialWargaData } from "../data/adminData";
+import { getInitialWargaData } from "../data/adminData";
 
 // Counter Component
+const wargaData = getInitialWargaData();
 const Counter = ({ value, suffix = "", duration = 2000 }) => {
   const [count, setCount] = useState(0);
   const ref = useRef(null);
@@ -181,22 +182,22 @@ const BarChart = ({ data, height = 240, isDark = false }) => {
 const Statistik = () => {
   const { isDark } = useTheme();
 
-  // Dynamic calculations derived directly from 105 initialWargaData records
-  const totalWargaRecords = initialWargaData.length;
-  const maleCount = initialWargaData.filter((w) => w.gender === "Laki-laki").length;
-  const femaleCount = initialWargaData.filter((w) => w.gender === "Perempuan").length;
+  // Dynamic calculations derived directly from 105 wargaData records
+  const totalWargaRecords = wargaData.length;
+  const maleCount = wargaData.filter((w) => w.gender === "Laki-laki").length;
+  const femaleCount = wargaData.filter((w) => w.gender === "Perempuan").length;
 
-  const bpjsKisCount = initialWargaData.filter((w) => w.bpjs === "Aktif (KIS)").length;
-  const bpjsMandiriCount = initialWargaData.filter((w) => w.bpjs === "Aktif (Mandiri)").length;
-  const bpjsInactiveCount = initialWargaData.filter((w) => w.bpjs === "Tidak Aktif").length;
+  const bpjsKisCount = wargaData.filter((w) => w.bpjs === "Aktif (KIS)").length;
+  const bpjsMandiriCount = wargaData.filter((w) => w.bpjs === "Aktif (Mandiri)").length;
+  const bpjsInactiveCount = wargaData.filter((w) => w.bpjs === "Tidak Aktif").length;
 
   // Exact RW distribution calculated from 105 records
   const rwDistributionDynamic = [
-    { label: "RW 01 Krajan", value: initialWargaData.filter((w) => w.rw === "RW 01").length, color: "#a855f7" },
-    { label: "RW 02 Karangsari", value: initialWargaData.filter((w) => w.rw === "RW 02").length, color: "#06b6d4" },
-    { label: "RW 03 Cikaret", value: initialWargaData.filter((w) => w.rw === "RW 03").length, color: "#10b981" },
-    { label: "RW 04 Pasirjaya", value: initialWargaData.filter((w) => w.rw === "RW 04").length, color: "#eab308" },
-    { label: "RW 05 Sukamulya", value: initialWargaData.filter((w) => w.rw === "RW 05").length, color: "#f43f5e" },
+    { label: "RW 01 Krajan", value: wargaData.filter((w) => w.rw === "RW 01").length, color: "#a855f7" },
+    { label: "RW 02 Karangsari", value: wargaData.filter((w) => w.rw === "RW 02").length, color: "#06b6d4" },
+    { label: "RW 03 Cikaret", value: wargaData.filter((w) => w.rw === "RW 03").length, color: "#10b981" },
+    { label: "RW 04 Pasirjaya", value: wargaData.filter((w) => w.rw === "RW 04").length, color: "#eab308" },
+    { label: "RW 05 Sukamulya", value: wargaData.filter((w) => w.rw === "RW 05").length, color: "#f43f5e" },
   ];
 
   const demografiData = {

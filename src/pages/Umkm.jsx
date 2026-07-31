@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Store, User, MapPin, Search, X, ExternalLink, MessageCircle, ShoppingBag } from "lucide-react";
 import { useTheme } from "../context/ThemeContext";
-import { umkmDataList } from "../data/umkmData";
+import { getInitialUmkmData } from "../data/umkmData";
 
 const Umkm = () => {
   const [searchTerm, setSearchTerm] = useState("");
@@ -10,9 +10,12 @@ const Umkm = () => {
   const [selectedUmkm, setSelectedUmkm] = useState(null);
   const { isDark } = useTheme();
 
-  const categories = ["Semua", ...new Set(umkmDataList.map((item) => item.category))];
+  // Load from synchronized storage and only show approved items
+  const approvedUmkmList = getInitialUmkmData().filter((item) => item.status === "Disetujui");
 
-  const filteredUmkm = umkmDataList.filter((item) => {
+  const categories = ["Semua", ...new Set(approvedUmkmList.map((item) => item.category))];
+
+  const filteredUmkm = approvedUmkmList.filter((item) => {
     const matchesSearch =
       item.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
       item.owner.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -36,12 +39,6 @@ const Umkm = () => {
           transition={{ duration: 0.5 }}
           className="text-center mb-10"
         >
-          <div className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold mb-3 border ${
-            isDark ? "bg-emerald-950/80 border-emerald-500/40 text-emerald-400" : "bg-green-100 border-green-200 text-green-700"
-          }`}>
-            <Store className="w-3.5 h-3.5" />
-            <span>Katalog Komoditas Lokal (Tersinkronisasi Data)</span>
-          </div>
 
           <h1 className={`text-2xl md:text-3xl lg:text-4xl font-extrabold mb-3 ${
             isDark ? "text-white" : "text-slate-900"

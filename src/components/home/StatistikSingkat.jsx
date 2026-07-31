@@ -3,13 +3,13 @@ import { motion, useInView } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Users, Video, MapPin, ChevronRight, ShieldCheck } from "lucide-react";
 import { useTheme } from "../../context/ThemeContext";
-import { initialWargaData } from "../../data/adminData";
+import { getInitialWargaData } from "../../data/adminData";
 import { cctvDataList } from "../../data/villageMapData";
 
 const StatistikSingkat = () => {
   const { isDark } = useTheme();
 
-  const totalWargaSample = initialWargaData.length;
+  const totalWargaSample = getInitialWargaData().length;
   const totalCctvCount = cctvDataList.length; // 5 Kamera CCTV Live
 
   const statistikData = [

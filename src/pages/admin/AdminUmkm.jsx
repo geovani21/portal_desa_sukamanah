@@ -1,40 +1,58 @@
-import { useState } from "react";
-import { umkmDataList } from "../../data/umkmData";
+import { useState, useEffect } from "react";
+import { getInitialUmkmData } from "../../data/umkmData";
 import { exportToCSV } from "../../utils/exportCsv";
-import { Store, Plus, Download, Trash2, Edit, X, Check } from "lucide-react";
+import { Store, Plus, Download, Trash2, Edit, X, Check, Eye, User } from "lucide-react";
+
+const formatWhatsApp = (num) => {
+  if (!num) return "";
+  if (num.startsWith("http://") || num.startsWith("https://")) return num;
+  let clean = num.replace(/\D/g, "");
+  if (clean.startsWith("0")) {
+    clean = "62" + clean.substring(1);
+  } else if (clean.startsWith("8")) {
+    clean = "62" + clean;
+  }
+  return `https://wa.me/${clean}`;
+};
 
 const AdminUmkm = () => {
-  const [umkmList, setUmkmList] = useState(
-    umkmDataList.map((u) => ({
-      id: u.id,
-      namaUsaha: u.name,
-      pemilik: u.owner,
-      kategori: u.category,
-      omset: u.omset || "Rp 8 Jt/bln",
-      status: u.status || "Disetujui",
-      location: u.location,
-      rw: u.rw,
-    }))
-  );
+  const [umkmList, setUmkmList] = useState(getInitialUmkmData());
   const [showModal, setShowModal] = useState(false);
   const [editingItem, setEditingItem] = useState(null);
+  const [showPreviewModal, setShowPreviewModal] = useState(false);
+  const [previewItem, setPreviewItem] = useState(null);
+
+  // Sync to localStorage whenever umkmList changes
+  useEffect(() => {
+    localStorage.setItem("umkmData", JSON.stringify(umkmList));
+  }, [umkmList]);
 
   const [formData, setFormData] = useState({
-    namaUsaha: "",
-    pemilik: "",
-    kategori: "Kerajinan",
+    name: "",
+    owner: "",
+    category: "Kerajinan",
     omset: "Rp 5 Jt/bln",
     status: "Disetujui",
+    description: "",
+    location: "",
+    rw: "RW 01 Krajan",
+    whatsapp: "",
+    image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&h=400&fit=crop"
   });
 
   const handleOpenAdd = () => {
     setEditingItem(null);
     setFormData({
-      namaUsaha: "",
-      pemilik: "",
-      kategori: "Kerajinan",
+      name: "",
+      owner: "",
+      category: "Kerajinan",
       omset: "Rp 5 Jt/bln",
       status: "Disetujui",
+      description: "",
+      location: "",
+      rw: "RW 01 Krajan",
+      whatsapp: "",
+      image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&h=400&fit=crop"
     });
     setShowModal(true);
   };
@@ -43,6 +61,11 @@ const AdminUmkm = () => {
     setEditingItem(item);
     setFormData({ ...item });
     setShowModal(true);
+  };
+
+  const handleOpenPreview = (item) => {
+    setPreviewItem(item);
+    setShowPreviewModal(true);
   };
 
   const handleApprove = (id) => {
@@ -59,14 +82,19 @@ const AdminUmkm = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    const dataToSave = {
+      ...formData,
+      whatsapp: formatWhatsApp(formData.whatsapp)
+    };
+
     if (editingItem) {
       setUmkmList((prev) =>
-        prev.map((u) => (u.id === editingItem.id ? { ...u, ...formData } : u))
+        prev.map((u) => (u.id === editingItem.id ? { ...u, ...dataToSave } : u))
       );
     } else {
       const newItem = {
-        id: `UMK-0${umkmList.length + 1}`,
-        ...formData,
+        id: `UMK-0${umkmList.length + 1}-${Date.now()}`,
+        ...dataToSave,
       };
       setUmkmList((prev) => [newItem, ...prev]);
     }
@@ -76,9 +104,9 @@ const AdminUmkm = () => {
   const handleExportCSV = () => {
     const headers = [
       { key: "id", label: "ID UMKM" },
-      { key: "namaUsaha", label: "Nama Usaha" },
-      { key: "pemilik", label: "Pemilik Usaha" },
-      { key: "kategori", label: "Kategori" },
+      { key: "name", label: "Nama Usaha" },
+      { key: "owner", label: "Pemilik Usaha" },
+      { key: "category", label: "Kategori" },
       { key: "omset", label: "Omset" },
       { key: "status", label: "Status Validasi" },
     ];
@@ -92,23 +120,23 @@ const AdminUmkm = () => {
         <div>
           <h1 className="text-xl font-bold text-white flex items-center gap-2">
             <Store className="w-5 h-5 text-emerald-400" />
-            <span>Manajemen UMKM (Validasi & Data Terpusat)</span>
+            <span>Manajemen UMKM & Produk Lokal</span>
           </h1>
           <p className="text-xs text-slate-400 mt-1">
-            Validasi pengajuan UMKM dari warga, kelola entitas produk lokal, dan ekspor data usaha.
+            Validasi pengajuan UMKM dari warga, kelola katalog produk lokal, dan ekspor database usaha Desa Sukamanah.
           </p>
         </div>
         <div className="flex items-center gap-2">
           <button
             onClick={handleExportCSV}
-            className="flex items-center gap-2 px-3.5 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs rounded-xl border border-slate-700 transition-colors"
+            className="flex items-center gap-2 px-3.5 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs rounded-xl border border-slate-700 transition-all cursor-pointer"
           >
             <Download className="w-4 h-4 text-emerald-400" />
             <span>Export CSV</span>
           </button>
           <button
             onClick={handleOpenAdd}
-            className="flex items-center gap-2 px-4 py-2.5 bg-green-600 hover:bg-green-500 text-white font-bold text-xs rounded-xl shadow-lg shadow-green-600/30 transition-all"
+            className="flex items-center gap-2 px-4 py-2.5 bg-green-600 hover:bg-green-500 text-white font-bold text-xs rounded-xl shadow-lg shadow-green-600/30 transition-all cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Tambah UMKM Baru</span>
@@ -116,165 +144,324 @@ const AdminUmkm = () => {
         </div>
       </div>
 
-      {/* Table */}
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs text-slate-300">
-            <thead className="bg-slate-950/60 text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-800">
-              <tr>
-                <th className="p-3.5">Nama Usaha</th>
-                <th className="p-3.5">Pemilik</th>
-                <th className="p-3.5">Kategori</th>
-                <th className="p-3.5">Estimasi Omset</th>
-                <th className="p-3.5">Status Validasi</th>
-                <th className="p-3.5 text-right">Aksi</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-800/60">
-              {umkmList.map((u) => (
-                <tr key={u.id} className="hover:bg-slate-800/40 transition-colors">
-                  <td className="p-3.5 font-bold text-white flex items-center gap-2">
-                    <Store className="w-4 h-4 text-emerald-400" />
-                    <span>{u.namaUsaha}</span>
-                  </td>
-                  <td className="p-3.5">{u.pemilik}</td>
-                  <td className="p-3.5 text-slate-400">{u.kategori}</td>
-                  <td className="p-3.5 font-mono text-emerald-400 font-bold">{u.omset}</td>
-                  <td className="p-3.5">
-                    <span
-                      className={`px-2.5 py-1 rounded-full text-[10px] font-bold ${
-                        u.status === "Disetujui"
-                          ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30"
-                          : "bg-amber-500/20 text-amber-400 border border-amber-500/30"
-                      }`}
-                    >
-                      {u.status}
-                    </span>
-                  </td>
-                  <td className="p-3.5 text-right space-x-1">
-                    {u.status !== "Disetujui" && (
-                      <button
-                        onClick={() => handleApprove(u.id)}
-                        className="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-[10px] font-bold"
-                      >
-                        Setujui Validasi
-                      </button>
-                    )}
-                    <button
-                      onClick={() => handleOpenEdit(u)}
-                      className="p-1.5 bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 rounded-lg border border-blue-500/30"
-                      title="Edit UMKM"
-                    >
-                      <Edit className="w-3.5 h-3.5" />
-                    </button>
-                    <button
-                      onClick={() => handleDelete(u.id)}
-                      className="p-1.5 bg-red-500/10 text-red-400 hover:bg-red-500/20 rounded-lg border border-red-500/30"
-                      title="Hapus UMKM"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+      {/* Grid List UMKM */}
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+        {umkmList.map((item) => (
+          <div
+            key={item.id}
+            className="bg-slate-900 border border-slate-800/80 rounded-2xl overflow-hidden flex flex-col justify-between"
+          >
+            <div>
+              <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-950">
+                <img
+                  src={item.image}
+                  alt={item.name}
+                  className="w-full h-full object-cover"
+                  onError={(e) => {
+                    e.target.src = "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&h=500&fit=crop";
+                  }}
+                />
+                <span className="absolute top-3 left-3 bg-slate-950/80 backdrop-blur-md text-emerald-400 text-[10px] font-bold px-2.5 py-1 rounded-full border border-slate-800">
+                  {item.category}
+                </span>
+                <span
+                  className={`absolute top-3 right-3 px-2.5 py-1 rounded-full text-[10px] font-bold border ${
+                    item.status === "Disetujui"
+                      ? "bg-emerald-500/20 text-emerald-400 border-emerald-500/30"
+                      : "bg-amber-500/20 text-amber-400 border-amber-500/30"
+                  }`}
+                >
+                  {item.status}
+                </span>
+              </div>
+
+              <div className="p-5 space-y-3 text-xs">
+                <div className="flex items-center justify-between text-[10px] text-slate-400">
+                  <span className="flex items-center gap-1">
+                    <User className="w-3.5 h-3.5 text-slate-500" />
+                    {item.owner}
+                  </span>
+                  <span className="font-mono text-emerald-400 font-bold bg-emerald-500/5 px-2 py-0.5 rounded border border-emerald-500/10">
+                    {item.omset}
+                  </span>
+                </div>
+                <h3 className="font-bold text-sm text-white line-clamp-2 leading-snug">{item.name}</h3>
+                <p className="text-xs text-slate-400 line-clamp-3 leading-relaxed">{item.description}</p>
+                <div className="text-[10px] text-slate-500 flex items-center gap-2 mt-2 pt-2 border-t border-slate-800/40">
+                  <span>📍 {item.location} ({item.rw})</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="p-5 pt-0 flex gap-2">
+              {item.status !== "Disetujui" ? (
+                <button
+                  onClick={() => handleApprove(item.id)}
+                  className="flex-1 flex items-center justify-center gap-1.5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl transition-all cursor-pointer shadow-lg shadow-emerald-600/10"
+                >
+                  <Check className="w-3.5 h-3.5" />
+                  <span>Setujui</span>
+                </button>
+              ) : (
+                <button
+                  onClick={() => handleOpenPreview(item)}
+                  className="flex-1 flex items-center justify-center gap-1 py-2 bg-slate-800 hover:bg-slate-750 text-slate-200 text-xs font-semibold rounded-xl transition-all cursor-pointer"
+                >
+                  <Eye className="w-3.5 h-3.5" />
+                  <span>Pratinjau</span>
+                </button>
+              )}
+              <button
+                onClick={() => handleOpenEdit(item)}
+                className="p-2 bg-slate-800 hover:bg-slate-700 text-yellow-400 rounded-xl transition-all cursor-pointer"
+                title="Edit UMKM"
+              >
+                <Edit className="w-4 h-4" />
+              </button>
+              <button
+                onClick={() => handleDelete(item.id)}
+                className="p-2 bg-slate-855 hover:bg-red-950/40 text-red-400 hover:text-red-300 rounded-xl border border-slate-800 hover:border-red-900/40 transition-all cursor-pointer"
+                title="Hapus UMKM"
+              >
+                <Trash2 className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        ))}
       </div>
 
-      {/* Modal Add / Edit */}
+      {/* MODAL: Tambah/Edit UMKM */}
       {showModal && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-6 text-white space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+          <div className="bg-slate-900 border border-slate-800 rounded-3xl max-w-2xl w-full p-6 text-white space-y-4 my-auto relative animate-in fade-in zoom-in-95 duration-200 max-h-[90vh] flex flex-col">
+            <div className="flex items-center justify-between border-b border-slate-800/80 pb-3">
               <h3 className="font-bold text-sm">
                 {editingItem ? "Edit Data UMKM" : "Tambah Entitas UMKM Baru"}
               </h3>
-              <button onClick={() => setShowModal(false)} className="text-slate-400 hover:text-white">
+              <button onClick={() => setShowModal(false)} className="text-slate-400 hover:text-white cursor-pointer">
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-3 text-xs">
-              <div>
-                <label className="block text-slate-400 mb-1">Nama Usaha / Produk</label>
-                <input
-                  type="text"
-                  value={formData.namaUsaha}
-                  onChange={(e) => setFormData({ ...formData, namaUsaha: e.target.value })}
-                  required
-                  placeholder="Contoh: Kopi Arabika Sukamanah"
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white"
-                />
-              </div>
+            <form onSubmit={handleSubmit} className="space-y-4 text-xs flex-1 flex flex-col justify-between overflow-hidden">
+              <div className="overflow-y-auto pr-1 space-y-4 flex-1 max-h-[60vh]">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="space-y-4">
+                  <div>
+                    <label className="block text-slate-400 mb-1">Nama Usaha / Produk</label>
+                    <input
+                      type="text"
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      required
+                      placeholder="Contoh: Kopi Arabika Sukamanah"
+                      className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white focus:border-green-600 focus:outline-none"
+                    />
+                  </div>
 
-              <div>
-                <label className="block text-slate-400 mb-1">Nama Pemilik Usaha</label>
-                <input
-                  type="text"
-                  value={formData.pemilik}
-                  onChange={(e) => setFormData({ ...formData, pemilik: e.target.value })}
-                  required
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white"
-                />
-              </div>
+                  <div>
+                    <label className="block text-slate-400 mb-1">Nama Pemilik Usaha</label>
+                    <input
+                      type="text"
+                      value={formData.owner}
+                      onChange={(e) => setFormData({ ...formData, owner: e.target.value })}
+                      required
+                      className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white focus:border-green-600 focus:outline-none"
+                    />
+                  </div>
+                  
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-slate-400 mb-1">Kategori Usaha</label>
+                      <select
+                        value={formData.category}
+                        onChange={(e) => setFormData({ ...formData, category: e.target.value })}
+                        className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white focus:border-green-600 focus:outline-none"
+                      >
+                        <option value="Kerajinan">Kerajinan</option>
+                        <option value="Minuman">Minuman</option>
+                        <option value="Fashion">Fashion</option>
+                        <option value="Makanan">Makanan</option>
+                      </select>
+                    </div>
 
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-slate-400 mb-1">Kategori Usaha</label>
-                  <select
-                    value={formData.kategori}
-                    onChange={(e) => setFormData({ ...formData, kategori: e.target.value })}
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white"
-                  >
-                    <option value="Kerajinan">Kerajinan</option>
-                    <option value="Minuman">Minuman</option>
-                    <option value="Fashion">Fashion</option>
-                    <option value="Makanan">Makanan</option>
-                  </select>
+                    <div>
+                      <label className="block text-slate-400 mb-1">Estimasi Omset</label>
+                      <input
+                        type="text"
+                        value={formData.omset}
+                        onChange={(e) => setFormData({ ...formData, omset: e.target.value })}
+                        placeholder="Rp 10 Jt/bln"
+                        className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white focus:border-green-600 focus:outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-slate-400 mb-1">Status Validasi Admin</label>
+                    <select
+                      value={formData.status}
+                      onChange={(e) => setFormData({ ...formData, status: e.target.value })}
+                      className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white focus:border-green-600 focus:outline-none"
+                    >
+                      <option value="Disetujui">Disetujui (Tampil di Katalog Publik)</option>
+                      <option value="Menunggu Validasi">Menunggu Validasi</option>
+                    </select>
+                  </div>
                 </div>
 
-                <div>
-                  <label className="block text-slate-400 mb-1">Estimasi Omset</label>
-                  <input
-                    type="text"
-                    value={formData.omset}
-                    onChange={(e) => setFormData({ ...formData, omset: e.target.value })}
-                    placeholder="Rp 10 Jt/bln"
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white"
-                  />
+                <div className="space-y-4">
+                  <div>
+                    <label className="block text-slate-400 mb-1">No. WhatsApp</label>
+                    <input
+                      type="text"
+                      value={formData.whatsapp}
+                      onChange={(e) => setFormData({ ...formData, whatsapp: e.target.value })}
+                      required
+                      placeholder="08123456789"
+                      className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white focus:border-green-600 focus:outline-none"
+                    />
+                  </div>
+                  
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="col-span-2">
+                      <label className="block text-slate-400 mb-1">URL Gambar (Image)</label>
+                      <input
+                        type="url"
+                        value={formData.image}
+                        onChange={(e) => setFormData({ ...formData, image: e.target.value })}
+                        required
+                        className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white focus:border-green-600 focus:outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-5 gap-3">
+                    <div className="col-span-3">
+                      <label className="block text-slate-400 mb-1">Alamat / Lokasi</label>
+                      <input
+                        type="text"
+                        value={formData.location}
+                        onChange={(e) => setFormData({ ...formData, location: e.target.value })}
+                        placeholder="Dusun 1, RT 01/RW 01"
+                        className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white focus:border-green-600 focus:outline-none"
+                      />
+                    </div>
+                    <div className="col-span-2">
+                      <label className="block text-slate-400 mb-1">RW / Wilayah</label>
+                      <input
+                        type="text"
+                        value={formData.rw}
+                        onChange={(e) => setFormData({ ...formData, rw: e.target.value })}
+                        placeholder="RW 01 Krajan"
+                        className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white focus:border-green-600 focus:outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-slate-400 mb-1">Deskripsi Produk</label>
+                    <textarea
+                      value={formData.description}
+                      onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+                      required
+                      rows={3}
+                      className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white focus:border-green-600 focus:outline-none"
+                      placeholder="Tulis deskripsi produk UMKM..."
+                    />
+                  </div>
                 </div>
               </div>
-
-              <div>
-                <label className="block text-slate-400 mb-1">Status Validasi Admin</label>
-                <select
-                  value={formData.status}
-                  onChange={(e) => setFormData({ ...formData, status: e.target.value })}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white"
-                >
-                  <option value="Disetujui">Disetujui (Tampil di Katalog Publik)</option>
-                  <option value="Menunggu Validasi">Menunggu Validasi</option>
-                </select>
               </div>
 
-              <div className="pt-2 flex justify-end gap-2">
+              <div className="pt-4 border-t border-slate-800/80 flex justify-end gap-2 mt-4 shrink-0">
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className="px-4 py-2 bg-slate-800 text-slate-300 rounded-xl"
+                  className="px-4 py-2 bg-slate-800 hover:bg-slate-750 text-slate-300 rounded-xl font-medium cursor-pointer"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-green-600 text-white font-bold rounded-xl flex items-center gap-1.5"
+                  className="px-4 py-2 bg-green-600 hover:bg-green-500 text-white font-bold rounded-xl flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <Check className="w-4 h-4" />
-                  <span>Simpan</span>
+                  <span>Simpan Data</span>
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* MODAL: Pratinjau UMKM */}
+      {showPreviewModal && previewItem && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-200">
+          <div className="bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-lg overflow-hidden shadow-2xl text-white animate-in zoom-in-95 duration-200">
+            <div className="relative h-48 w-full overflow-hidden bg-slate-950">
+              <img
+                src={previewItem.image}
+                alt={previewItem.name}
+                className="w-full h-full object-cover"
+                onError={(e) => {
+                  e.target.src = "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&h=500&fit=crop";
+                }}
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent" />
+              <button
+                onClick={() => setShowPreviewModal(false)}
+                className="absolute top-4 right-4 w-8 h-8 rounded-full bg-black/50 hover:bg-black/80 flex items-center justify-center border border-white/10 transition-colors cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            
+            <div className="p-6 space-y-4 text-xs">
+              <div>
+                <span className="bg-emerald-500/20 text-emerald-400 text-[10px] font-bold px-2.5 py-1 rounded-full border border-emerald-500/30 uppercase tracking-wider">
+                  {previewItem.category}
+                </span>
+                <h3 className="text-lg font-black mt-2 text-white">{previewItem.name}</h3>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4 bg-slate-950/40 p-4 rounded-2xl border border-slate-800/60">
+                <div>
+                  <span className="text-slate-400 block mb-0.5">Pemilik Usaha</span>
+                  <span className="font-bold text-white text-xs">{previewItem.owner}</span>
+                </div>
+                <div>
+                  <span className="text-slate-400 block mb-0.5">Estimasi Omset</span>
+                  <span className="font-bold text-emerald-400 text-xs font-mono">{previewItem.omset}</span>
+                </div>
+                <div>
+                  <span className="text-slate-400 block mb-0.5">Lokasi / Alamat</span>
+                  <span className="font-bold text-white text-xs">{previewItem.location} ({previewItem.rw})</span>
+                </div>
+                <div>
+                  <span className="text-slate-400 block mb-0.5">Status Validasi</span>
+                  <span className="font-bold text-amber-400 text-xs">{previewItem.status}</span>
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <span className="text-slate-400 font-bold">Deskripsi Usaha / Produk:</span>
+                <p className="text-slate-350 leading-relaxed text-xs">{previewItem.description}</p>
+              </div>
+
+              {previewItem.whatsapp && (
+                <div className="pt-2">
+                  <a
+                    href={previewItem.whatsapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full flex items-center justify-center gap-2 py-2.5 bg-green-600 hover:bg-green-500 text-white font-bold rounded-xl transition-colors cursor-pointer text-center"
+                  >
+                    <span>Hubungi via WhatsApp</span>
+                  </a>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       )}

@@ -195,7 +195,7 @@ const VillageMap = () => {
   const isLight = mapTheme === "light";
 
   return (
-    <div className={`w-full h-screen pt-20 md:pt-24 pb-4 px-4 sm:px-6 font-sans overflow-hidden flex gap-4 select-none transition-colors duration-500 ${
+    <div className={`w-full h-full pt-16 md:pt-20 pb-4 px-4 sm:px-6 font-sans overflow-hidden flex gap-4 select-none transition-colors duration-500 ${
       isLight ? "bg-slate-100 text-slate-900" : "bg-[#040812] text-white"
     }`}>
       {/* Sidebar Control Panel */}

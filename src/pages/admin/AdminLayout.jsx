@@ -6,6 +6,7 @@ import {
   Building2,
   FileText,
   Store,
+  Newspaper,
   LogOut,
   Shield,
   Menu,
@@ -15,7 +16,7 @@ import {
 } from "lucide-react";
 
 const AdminLayout = () => {
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -25,10 +26,24 @@ const AdminLayout = () => {
     }
   }, [navigate]);
 
+  useEffect(() => {
+    // Buka sidebar secara default hanya di layar desktop (>= 1024px)
+    if (window.innerWidth >= 1024) {
+      setSidebarOpen(true);
+    }
+  }, []);
+
   const handleLogout = () => {
     localStorage.removeItem("adminToken");
     localStorage.removeItem("adminUser");
     navigate("/admin/login");
+  };
+
+  const handleNavClick = () => {
+    // Otomatis tutup sidebar setelah klik menu di HP
+    if (window.innerWidth < 1024) {
+      setSidebarOpen(false);
+    }
   };
 
   const navItems = [
@@ -37,10 +52,19 @@ const AdminLayout = () => {
     { name: "Aparat Desa", path: "/admin/aparat", icon: Building2 },
     { name: "Laporan Pengaduan", path: "/admin/laporan", icon: FileText },
     { name: "Manajemen UMKM", path: "/admin/umkm", icon: Store },
+    { name: "Manajemen Berita", path: "/admin/berita", icon: Newspaper },
   ];
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex font-sans select-none">
+    <div className="min-h-screen bg-slate-950 text-slate-100 flex font-sans select-none relative">
+      {/* Mobile Sidebar Backdrop Overlay */}
+      {sidebarOpen && (
+        <div
+          onClick={() => setSidebarOpen(false)}
+          className="fixed inset-0 bg-black/60 z-30 lg:hidden backdrop-blur-xs transition-opacity duration-300"
+        />
+      )}
+
       {/* Sidebar */}
       <aside
         className={`fixed lg:static inset-y-0 left-0 z-40 w-64 bg-slate-900 border-r border-slate-800 flex flex-col justify-between transition-transform duration-300 ${
@@ -67,6 +91,7 @@ const AdminLayout = () => {
                 key={item.path}
                 to={item.path}
                 end={item.path === "/admin"}
+                onClick={handleNavClick}
                 className={({ isActive }) =>
                   `flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all ${
                     isActive
@@ -98,7 +123,7 @@ const AdminLayout = () => {
           </a>
           <button
             onClick={handleLogout}
-            className="w-full flex items-center gap-2 px-3 py-2 text-xs font-bold text-red-400 hover:bg-red-500/10 rounded-xl transition-colors"
+            className="w-full flex items-center gap-2 px-3 py-2 text-xs font-bold text-red-400 hover:bg-red-500/10 rounded-xl transition-colors cursor-pointer"
           >
             <LogOut className="w-4 h-4" />
             <span>Keluar Sesi</span>
@@ -113,7 +138,7 @@ const AdminLayout = () => {
           <div className="flex items-center gap-3">
             <button
               onClick={() => setSidebarOpen(!sidebarOpen)}
-              className="lg:hidden p-2 rounded-lg text-slate-400 hover:text-white bg-slate-800"
+              className="lg:hidden p-2 rounded-lg text-slate-400 hover:text-white bg-slate-800 cursor-pointer"
             >
               {sidebarOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>

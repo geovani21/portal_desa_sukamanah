@@ -1,10 +1,14 @@
-import { useState } from "react";
-import { initialWargaData } from "../../data/adminData";
+import { useState, useEffect } from "react";
+import { getInitialWargaData } from "../../data/adminData";
 import { exportToCSV } from "../../utils/exportCsv";
 import { Users, Plus, Search, Trash2, Edit, Download, X, Check } from "lucide-react";
 
 const AdminWarga = () => {
-  const [wargaList, setWargaList] = useState(initialWargaData);
+  const [wargaList, setWargaList] = useState(getInitialWargaData());
+
+  useEffect(() => {
+    localStorage.setItem("sukamanah_warga", JSON.stringify(wargaList));
+  }, [wargaList]);
   const [search, setSearch] = useState("");
   const [showModal, setShowModal] = useState(false);
   const [editingWarga, setEditingWarga] = useState(null);
@@ -184,17 +188,18 @@ const AdminWarga = () => {
       {/* Modal Add / Edit */}
       {showModal && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-lg w-full p-6 text-white space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+          <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-lg w-full p-6 text-white space-y-4 max-h-[90vh] flex flex-col">
+            <div className="flex items-center justify-between border-b border-slate-800 pb-3 shrink-0">
               <h3 className="font-bold text-sm">
                 {editingWarga ? "Edit Data Warga" : "Tambah Warga Baru"}
               </h3>
-              <button onClick={() => setShowModal(false)} className="text-slate-400 hover:text-white">
+              <button onClick={() => setShowModal(false)} className="text-slate-400 hover:text-white cursor-pointer">
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-3 text-xs">
+            <form onSubmit={handleSubmit} className="space-y-3 text-xs flex-1 flex flex-col justify-between overflow-hidden">
+              <div className="overflow-y-auto pr-1 space-y-3 flex-1 max-h-[60vh]">
               <div>
                 <label className="block text-slate-400 mb-1">NIK (16 Digit)</label>
                 <input
@@ -273,7 +278,8 @@ const AdminWarga = () => {
                 </div>
               </div>
 
-              <div className="pt-2 flex justify-end gap-2">
+              </div>
+              <div className="pt-2 flex justify-end gap-2 shrink-0 border-t border-slate-800/80 pt-3">
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}

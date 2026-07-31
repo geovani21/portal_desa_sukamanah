@@ -1,9 +1,13 @@
-import { useState } from "react";
-import { initialAparatData } from "../../data/adminData";
+import { useState, useEffect } from "react";
+import { getInitialAparatData } from "../../data/adminData";
 import { Building2, Plus, Trash2, Edit, X, Check, Award } from "lucide-react";
 
 const AdminAparat = () => {
-  const [aparatList, setAparatList] = useState(initialAparatData);
+  const [aparatList, setAparatList] = useState(getInitialAparatData());
+
+  useEffect(() => {
+    localStorage.setItem("sukamanah_aparat", JSON.stringify(aparatList));
+  }, [aparatList]);
   const [showModal, setShowModal] = useState(false);
   const [editingItem, setEditingItem] = useState(null);
 
@@ -139,17 +143,18 @@ const AdminAparat = () => {
       {/* Modal Add / Edit */}
       {showModal && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-6 text-white space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+          <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-6 text-white space-y-4 max-h-[90vh] flex flex-col">
+            <div className="flex items-center justify-between border-b border-slate-800 pb-3 shrink-0">
               <h3 className="font-bold text-sm">
                 {editingItem ? "Edit Data Aparat" : "Tambah Aparat Baru"}
               </h3>
-              <button onClick={() => setShowModal(false)} className="text-slate-400 hover:text-white">
+              <button onClick={() => setShowModal(false)} className="text-slate-400 hover:text-white cursor-pointer">
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-3 text-xs">
+            <form onSubmit={handleSubmit} className="space-y-3 text-xs flex-1 flex flex-col justify-between overflow-hidden">
+              <div className="overflow-y-auto pr-1 space-y-3 flex-1 max-h-[60vh]">
               <div>
                 <label className="block text-slate-400 mb-1">Ranking Hierarki (1-10)</label>
                 <input
@@ -197,7 +202,8 @@ const AdminAparat = () => {
                 />
               </div>
 
-              <div className="pt-2 flex justify-end gap-2">
+              </div>
+              <div className="pt-2 flex justify-end gap-2 shrink-0 border-t border-slate-800/80 pt-3">
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}

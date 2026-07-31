@@ -1,6 +1,7 @@
 import Hero from "../components/home/Hero";
 import Sambutan from "../components/home/Sambutan";
 import QuickAccess from "../components/home/QuickAccess";
+import PotensiDesa from "../components/home/PotensiDesa";
 import StatistikSingkat from "../components/home/StatistikSingkat";
 import BeritaTerbaru from "../components/home/BeritaTerbaru";
 import UmkmUnggulan from "../components/home/UmkmUnggulan";
@@ -13,6 +14,7 @@ const Home = () => {
       <Hero />
       <Sambutan />
       <QuickAccess />
+      <PotensiDesa />
       <StatistikSingkat />
       <BeritaTerbaru />
       <UmkmUnggulan />

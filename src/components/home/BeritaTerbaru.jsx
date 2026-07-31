@@ -3,10 +3,11 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
 import { CalendarDays, User, ArrowRight, X, BookOpen } from "lucide-react";
 import { useTheme } from "../../context/ThemeContext";
-import { beritaDataList } from "../../data/beritaData";
+import { getInitialBeritaData } from "../../data/beritaData";
 
 const BeritaTerbaru = () => {
   const { isDark } = useTheme();
+  const [beritaList] = useState(getInitialBeritaData());
   const [selectedBerita, setSelectedBerita] = useState(null);
 
   const cardVariants = {
@@ -54,7 +55,7 @@ const BeritaTerbaru = () => {
 
         {/* Grid Berita */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-          {beritaDataList.slice(0, 3).map((item, index) => (
+          {beritaList.slice(0, 3).map((item, index) => (
             <motion.article
               key={item.id}
               custom={index}

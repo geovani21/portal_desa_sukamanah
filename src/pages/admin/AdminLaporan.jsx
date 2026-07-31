@@ -1,10 +1,14 @@
-import { useState } from "react";
-import { initialLaporanData } from "../../data/adminData";
+import { useState, useEffect } from "react";
+import { getInitialLaporanData } from "../../data/adminData";
 import { exportToCSV } from "../../utils/exportCsv";
 import { FileText, Download, MessageSquare, CheckCircle, Clock, X, Send } from "lucide-react";
 
 const AdminLaporan = () => {
-  const [laporanList, setLaporanList] = useState(initialLaporanData);
+  const [laporanList, setLaporanList] = useState(getInitialLaporanData());
+
+  useEffect(() => {
+    localStorage.setItem("sukamanah_laporan", JSON.stringify(laporanList));
+  }, [laporanList]);
   const [statusFilter, setStatusFilter] = useState("semua");
   const [selectedLaporan, setSelectedLaporan] = useState(null);
   const [replyText, setReplyText] = useState("");
@@ -145,23 +149,24 @@ const AdminLaporan = () => {
       {/* Modal Reply & Status Change */}
       {selectedLaporan && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-6 text-white space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+          <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-6 text-white space-y-4 max-h-[90vh] flex flex-col">
+            <div className="flex items-center justify-between border-b border-slate-800 pb-3 shrink-0">
               <h3 className="font-bold text-sm flex items-center gap-2">
                 <MessageSquare className="w-4 h-4 text-amber-400" />
                 <span>Tanggapan Admin Laporan #{selectedLaporan.id}</span>
               </h3>
-              <button onClick={() => setSelectedLaporan(null)} className="text-slate-400 hover:text-white">
+              <button onClick={() => setSelectedLaporan(null)} className="text-slate-400 hover:text-white cursor-pointer">
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="bg-slate-950 p-3 rounded-xl border border-slate-800 text-xs space-y-1">
+            <div className="bg-slate-950 p-3 rounded-xl border border-slate-800 text-xs space-y-1 shrink-0">
               <p className="text-slate-400"><span className="font-bold text-white">Pelapor:</span> {selectedLaporan.pelapor}</p>
               <p className="text-slate-400"><span className="font-bold text-white">Isi:</span> {selectedLaporan.isi}</p>
             </div>
 
-            <form onSubmit={handleSaveReply} className="space-y-3 text-xs">
+            <form onSubmit={handleSaveReply} className="space-y-3 text-xs flex-1 flex flex-col justify-between overflow-hidden">
+              <div className="overflow-y-auto pr-1 space-y-3 flex-1 max-h-[50vh]">
               <div>
                 <label className="block text-slate-400 mb-1">Status Laporan Terkini</label>
                 <select
@@ -187,7 +192,8 @@ const AdminLaporan = () => {
                 />
               </div>
 
-              <div className="pt-2 flex justify-end gap-2">
+              </div>
+              <div className="pt-2 flex justify-end gap-2 shrink-0 border-t border-slate-800/80 pt-3">
                 <button
                   type="button"
                   onClick={() => setSelectedLaporan(null)}

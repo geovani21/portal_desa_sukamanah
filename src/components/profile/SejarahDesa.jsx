@@ -8,15 +8,15 @@ const SejarahDesa = () => {
   const sejarahData = {
     title: "Sejarah Desa Sukamanah",
     content: [
-      "Desa Sukamanah didirikan pada tahun 1945, bertepatan dengan momentum kemerdekaan Republik Indonesia. Nama Sukamanah memiliki arti tanah damai yang membawa keberkahan dan kesejahteraan bagi masyarakat setempat.",
-      "Pada awal berdirinya, desa ini terdiri dari 3 dusun dengan jumlah penduduk sekitar 500 jiwa. Mata pencaharian utama masyarakat adalah bertani dan bercocok tanam, dengan komoditas utama padi, jagung, dan sayuran khas pegunungan.",
-      "Seiring perkembangan zaman, Desa Sukamanah terus bertransformasi. Pada tahun 1990, dibangun infrastruktur dasar seperti jalan desa, irigasi, dan fasilitas pendidikan. Tahun 2000-an, desa mulai mengembangkan potensi UMKM lokal dan sektor pariwisata.",
-      "Kini, Desa Sukamanah telah menjadi desa digital yang modern dengan fasilitas pemantauan keamanan publik CCTV, jaringan peta interaktif spasial, serta pelayanan administrasi terpadu berbasis aplikasi online.",
+      "Desa Sukamanah resmi terbentuk pada tahun 1982 melalui proses pemekaran wilayah. Nama 'Sukamanah' sendiri memiliki makna mendalam, yaitu 'Senang di Hati', yang mencerminkan tekad warga untuk membangun lingkungan yang harmonis, damai, dan membawa kenyamanan bagi setiap penduduknya.",
+      "Sejak awal pembentukan, roda pemerintahan pertama kali dipimpin oleh Pejabat Sementara (Pjs) Bapak U. Sanusi selama tiga tahun. Kemudian pada tahun 1985, Desa Sukamanah menyelenggarakan Pemilihan Kepala Desa (Pilkades) pertamanya dan memilih Bapak M. Husni sebagai Kepala Desa definitif pertama yang memimpin hingga tahun 1993.",
+      "Secara administratif, Desa Sukamanah awalnya berada di bawah Kecamatan Cisarua, sebelum akhirnya masuk ke dalam wilayah Kecamatan Megamendung yang dibentuk pada tahun 1992. Wilayah lereng pegunungan yang asri menjadikan Sukamanah sangat kaya akan potensi pertanian, perkebunan teh, dan budidaya kopi lokal.",
+      "Kini, Desa Sukamanah telah berkembang pesat menjadi salah satu Desa Mandiri percontohan di Kabupaten Bogor. Dengan BUMDes yang aktif mengelola layanan air bersih mandiri serta Pasar Desa Pasir Muncang, Sukamanah terus bertransformasi mengadopsi konsep Smart Village melalui integrasi peta digital spasial, pengawasan CCTV keamanan, dan digitalisasi pelayanan warga.",
     ],
-    established: "1945",
-    area: "4.5 km²",
+    established: "1982",
+    area: "4.52 km²",
     population: "5.840 jiwa",
-    villages: "5 RW / 24 RT",
+    villages: "5 RW / 20 RT",
   };
 
   return (
