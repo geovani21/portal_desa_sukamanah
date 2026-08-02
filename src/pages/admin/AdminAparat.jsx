@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { getInitialAparatData } from "../../data/adminData";
-import { Building2, Plus, Trash2, Edit, X, Check, Award } from "lucide-react";
+import { Building2, Plus, Trash2, Edit, X, Check, Award, Search } from "lucide-react";
 
 const AdminAparat = () => {
   const [aparatList, setAparatList] = useState(getInitialAparatData());
@@ -8,6 +8,8 @@ const AdminAparat = () => {
   useEffect(() => {
     localStorage.setItem("sukamanah_aparat", JSON.stringify(aparatList));
   }, [aparatList]);
+
+  const [search, setSearch] = useState("");
   const [showModal, setShowModal] = useState(false);
   const [editingItem, setEditingItem] = useState(null);
 
@@ -60,6 +62,15 @@ const AdminAparat = () => {
     setShowModal(false);
   };
 
+  const filteredAparat = aparatList.filter((a) => {
+    const query = search.toLowerCase();
+    return (
+      a.nama.toLowerCase().includes(query) ||
+      a.jabatan.toLowerCase().includes(query) ||
+      (a.telepon && a.telepon.includes(query))
+    );
+  });
+
   return (
     <div className="space-y-6">
       {/* Top Header */}
@@ -75,11 +86,23 @@ const AdminAparat = () => {
         </div>
         <button
           onClick={handleOpenAdd}
-          className="flex items-center gap-2 px-4 py-2.5 bg-green-600 hover:bg-green-500 text-white font-bold text-xs rounded-xl shadow-lg shadow-green-600/30 transition-all"
+          className="flex items-center gap-2 px-4 py-2.5 bg-green-600 hover:bg-green-500 text-white font-bold text-xs rounded-xl shadow-lg shadow-green-600/30 transition-all cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           <span>Tambah Aparat Baru</span>
         </button>
+      </div>
+
+      {/* Search Input */}
+      <div className="relative">
+        <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+        <input
+          type="text"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          placeholder="Cari berdasarkan nama, jabatan, atau nomor telepon..."
+          className="w-full bg-slate-900 border border-slate-800 rounded-xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-green-500"
+        />
       </div>
 
       {/* Table */}
@@ -97,7 +120,7 @@ const AdminAparat = () => {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-800/60">
-              {aparatList
+              {filteredAparat
                 .sort((a, b) => a.ranking - b.ranking)
                 .map((a) => (
                   <tr key={a.id} className="hover:bg-slate-800/40 transition-colors">

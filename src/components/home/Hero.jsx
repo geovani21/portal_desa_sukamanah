@@ -31,13 +31,15 @@ const Hero = () => {
     <section className="relative min-h-screen flex items-center overflow-hidden pt-16 md:pt-20">
       {/* Background dengan overlay */}
       <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: `url(${heroData.backgroundImage})` }}
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat transition-all duration-500"
+        style={{
+          backgroundImage: `url(${heroData.backgroundImage})`,
+        }}
       >
         <div className={`absolute inset-0 bg-gradient-to-r transition-colors duration-500 ${
           isDark
-            ? "from-[#040812]/95 via-[#040812]/90 to-[#040812]/80 text-white"
-            : "from-white/95 via-white/85 to-white/70 text-gray-900"
+            ? "from-[#040812]/95 via-[#040812]/50 to-transparent text-white"
+            : "from-white/95 via-white/50 to-transparent text-gray-900"
         }`} />
       </div>
 

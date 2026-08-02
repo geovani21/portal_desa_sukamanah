@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { getInitialBeritaData } from "../../data/beritaData";
-import { Newspaper, Plus, Trash2, Edit, X, Eye, Calendar, User } from "lucide-react";
+import { Newspaper, Plus, Trash2, Edit, X, Eye, Calendar, User, Search } from "lucide-react";
 
 const AdminBerita = () => {
   const [beritaList, setBeritaList] = useState(getInitialBeritaData());
@@ -8,6 +8,8 @@ const AdminBerita = () => {
   const [editingItem, setEditingItem] = useState(null);
   const [showPreviewModal, setShowPreviewModal] = useState(false);
   const [previewItem, setPreviewItem] = useState(null);
+
+  const [search, setSearch] = useState("");
 
   useEffect(() => {
     localStorage.setItem("sukamanah_berita", JSON.stringify(beritaList));
@@ -100,6 +102,17 @@ const AdminBerita = () => {
     setShowModal(false);
   };
 
+  const filteredBerita = beritaList.filter((b) => {
+    const query = search.toLowerCase();
+    return (
+      b.title.toLowerCase().includes(query) ||
+      b.summary.toLowerCase().includes(query) ||
+      b.content.toLowerCase().includes(query) ||
+      b.category.toLowerCase().includes(query) ||
+      b.author.toLowerCase().includes(query)
+    );
+  });
+
   return (
     <div className="space-y-6">
       {/* Top Header */}
@@ -122,9 +135,22 @@ const AdminBerita = () => {
         </button>
       </div>
 
+      {/* Search Input Bar */}
+      <div className="relative">
+        <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+        <input
+          type="text"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          placeholder="Cari berdasarkan judul, kategori, ringkasan, atau isi berita..."
+          className="w-full bg-slate-900 border border-slate-800 rounded-xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-green-500"
+        />
+      </div>
+
       {/* Grid List Berita */}
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-        {beritaList.map((item) => (
+        {filteredBerita.length > 0 ? (
+          filteredBerita.map((item) => (
           <div
             key={item.id}
             className="bg-slate-900 border border-slate-800/80 rounded-2xl overflow-hidden flex flex-col justify-between"
@@ -184,8 +210,13 @@ const AdminBerita = () => {
               </button>
             </div>
           </div>
-        ))}
-      </div>
+        ))
+      ) : (
+        <div className="col-span-full py-12 text-center bg-slate-900 border border-slate-800 rounded-2xl text-slate-500 text-xs font-semibold">
+          Tidak ada artikel berita yang cocok dengan kriteria pencarian.
+        </div>
+      )}
+    </div>
 
       {/* MODAL: Tambah/Edit Berita */}
       {showModal && (
@@ -234,15 +265,34 @@ const AdminBerita = () => {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">URL Foto Utama</label>
-                  <input
-                    type="text"
-                    required
-                    value={formData.image}
-                    onChange={(e) => setFormData({ ...formData, image: e.target.value })}
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-green-500 transition-all"
-                    placeholder="https://images.unsplash.com/..."
-                  />
+                  <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Foto Utama (File Upload)</label>
+                  <div className="flex items-center gap-3">
+                    {formData.image && (
+                      <img
+                        src={formData.image}
+                        alt="Pratinjau"
+                        className="w-10 h-10 rounded-xl object-cover border border-slate-800 flex-shrink-0"
+                        onError={(e) => {
+                          e.target.src = "https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=100&h=100&fit=crop";
+                        }}
+                      />
+                    )}
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={(e) => {
+                        const file = e.target.files[0];
+                        if (file) {
+                          const reader = new FileReader();
+                          reader.onloadend = () => {
+                            setFormData((prev) => ({ ...prev, image: reader.result }));
+                          };
+                          reader.readAsDataURL(file);
+                        }
+                      }}
+                      className="w-full text-xs text-slate-450 file:mr-2 file:py-1.5 file:px-2.5 file:rounded-xl file:border-0 file:text-[10px] file:font-semibold file:bg-slate-800 file:text-white file:cursor-pointer hover:file:bg-slate-700 focus:outline-none"
+                    />
+                  </div>
                 </div>
                 <div className="space-y-1">
                   <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Penulis (Author)</label>

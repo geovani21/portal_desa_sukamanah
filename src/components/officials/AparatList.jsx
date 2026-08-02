@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Search, Users, Phone, ShieldCheck, BadgeCheck } from "lucide-react";
+import { Search, Users, ShieldCheck, BadgeCheck } from "lucide-react";
 import { useTheme } from "../../context/ThemeContext";
 import { getInitialAparatData } from "../../data/adminData";
 
@@ -125,12 +125,8 @@ const AparatList = () => {
                     </div>
                   </div>
 
-                  <div className="p-4 flex items-center justify-between border-t border-slate-800/40 text-xs">
-                    <div className="flex items-center gap-1.5 text-slate-400">
-                      <Phone className="w-3.5 h-3.5 text-emerald-500" />
-                      <span>{item.telepon}</span>
-                    </div>
-                    <span className="px-2 py-0.5 bg-emerald-500/10 text-emerald-500 font-bold rounded border border-emerald-500/20 text-[10px]">
+                  <div className="p-4 flex items-center justify-end border-t border-slate-800/40 text-xs">
+                    <span className="px-2.5 py-0.5 bg-emerald-500/10 text-emerald-500 font-bold rounded border border-emerald-500/20 text-[10px]">
                       {item.status}
                     </span>
                   </div>

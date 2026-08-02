@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { getInitialLaporanData } from "../../data/adminData";
 import { exportToCSV } from "../../utils/exportCsv";
-import { FileText, Download, MessageSquare, CheckCircle, Clock, X, Send } from "lucide-react";
+import { FileText, Download, MessageSquare, CheckCircle, Clock, X, Send, Search } from "lucide-react";
 
 const AdminLaporan = () => {
   const [laporanList, setLaporanList] = useState(getInitialLaporanData());
@@ -9,6 +9,8 @@ const AdminLaporan = () => {
   useEffect(() => {
     localStorage.setItem("sukamanah_laporan", JSON.stringify(laporanList));
   }, [laporanList]);
+
+  const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("semua");
   const [selectedLaporan, setSelectedLaporan] = useState(null);
   const [replyText, setReplyText] = useState("");
@@ -47,8 +49,19 @@ const AdminLaporan = () => {
   };
 
   const filteredLaporan = laporanList.filter((lap) => {
-    if (statusFilter === "semua") return true;
-    return lap.status === statusFilter;
+    // 1. Status Filter
+    if (statusFilter !== "semua" && lap.status !== statusFilter) return false;
+
+    // 2. Search Query
+    const query = search.toLowerCase();
+    return (
+      lap.pelapor.toLowerCase().includes(query) ||
+      lap.nik.includes(query) ||
+      lap.isi.toLowerCase().includes(query) ||
+      lap.jenis.toLowerCase().includes(query) ||
+      lap.id.toLowerCase().includes(query) ||
+      (lap.tanggapan && lap.tanggapan.toLowerCase().includes(query))
+    );
   });
 
   return (
@@ -66,28 +79,41 @@ const AdminLaporan = () => {
         </div>
         <button
           onClick={handleExportCSV}
-          className="flex items-center gap-2 px-4 py-2.5 bg-green-600 hover:bg-green-500 text-white font-bold text-xs rounded-xl shadow-lg shadow-green-600/30 transition-all self-start sm:self-auto"
+          className="flex items-center gap-2 px-4 py-2.5 bg-green-600 hover:bg-green-500 text-white font-bold text-xs rounded-xl shadow-lg shadow-green-600/30 transition-all self-start sm:self-auto cursor-pointer"
         >
           <Download className="w-4 h-4" />
           <span>Export Laporan (CSV)</span>
         </button>
       </div>
 
-      {/* Filter Tabs */}
-      <div className="flex items-center gap-2 border-b border-slate-800 pb-3">
-        {["semua", "Baru", "Diproses", "Selesai"].map((st) => (
-          <button
-            key={st}
-            onClick={() => setStatusFilter(st)}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all border ${
-              statusFilter === st
-                ? "bg-amber-500/20 text-amber-400 border-amber-500/40"
-                : "bg-slate-900 border-slate-800 text-slate-400 hover:text-white"
-            }`}
-          >
-            {st === "semua" ? "Semua Status" : st}
-          </button>
-        ))}
+      {/* Filter Tabs & Search Row */}
+      <div className="flex flex-col md:flex-row md:items-center gap-4 justify-between border-b border-slate-800 pb-3">
+        <div className="flex items-center gap-2">
+          {["semua", "Baru", "Diproses", "Selesai"].map((st) => (
+            <button
+              key={st}
+              onClick={() => setStatusFilter(st)}
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all border cursor-pointer ${
+                statusFilter === st
+                  ? "bg-amber-500/20 text-amber-400 border-amber-500/40"
+                  : "bg-slate-900 border-slate-800 text-slate-400 hover:text-white"
+              }`}
+            >
+              {st === "semua" ? "Semua Status" : st}
+            </button>
+          ))}
+        </div>
+        
+        <div className="relative w-full md:w-80">
+          <Search className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Cari pelapor, NIK, isi, atau tanggapan..."
+            className="w-full bg-slate-900 border border-slate-800 rounded-xl pl-9 pr-4 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500"
+          />
+        </div>
       </div>
 
       {/* List / Table */}

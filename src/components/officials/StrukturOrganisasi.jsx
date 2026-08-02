@@ -89,7 +89,6 @@ const StrukturOrganisasi = () => {
                 </div>
                 <h4 className="text-base font-extrabold text-slate-900 group-hover:text-emerald-600 transition-colors">{item.nama}</h4>
                 <p className="text-xs text-emerald-600 font-bold mt-1 bg-emerald-50 px-3 py-1 rounded-full">{item.jabatan}</p>
-                <span className="text-[11px] text-slate-400 font-mono mt-3">{item.telepon}</span>
               </motion.div>
             ))}
           </motion.div>
@@ -124,7 +123,6 @@ const StrukturOrganisasi = () => {
                 </div>
                 <h4 className="text-sm font-bold text-slate-950 group-hover:text-blue-600 transition-colors">{item.nama}</h4>
                 <p className="text-xs text-slate-500 font-medium mt-1">{item.jabatan}</p>
-                <span className="text-[10px] text-slate-400 font-mono mt-2">{item.telepon}</span>
               </motion.div>
             ))}
           </motion.div>
@@ -159,7 +157,6 @@ const StrukturOrganisasi = () => {
                 </div>
                 <h4 className="text-sm font-bold text-slate-950 group-hover:text-purple-600 transition-colors">{item.nama}</h4>
                 <p className="text-xs text-purple-600 font-semibold mt-1 bg-purple-50 px-2 py-0.5 rounded">{item.jabatan}</p>
-                <span className="text-[10px] text-slate-400 font-mono mt-2">{item.telepon}</span>
               </motion.div>
             ))}
           </motion.div>

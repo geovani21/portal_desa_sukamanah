@@ -1,4 +1,5 @@
-import { useState, useCallback, useMemo } from "react";
+import { useState, useCallback, useMemo, useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import SidebarMap from "./SidebarMap";
 import MapOverlay from "./MapOverlay";
 import PolygonLayer from "./PolygonLayer";
@@ -9,6 +10,8 @@ import PopupMap from "./Popup";
 import { mapMarkers, alarmPoints } from "../../data/villageMapData";
 
 const VillageMap = () => {
+  const location = useLocation();
+  const isAdminMode = location.pathname.startsWith("/admin");
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [mapTheme, setMapTheme] = useState("dark"); // "dark" | "light"
   const [layers, setLayers] = useState({
@@ -22,14 +25,28 @@ const VillageMap = () => {
   const [zoomLevel, setZoomLevel] = useState(1);
 
   // Dynamic Emergency Alarm States
-  const [alarmStatuses, setAlarmStatuses] = useState({
-    "alarm-01": "AKTIF",
-    "alarm-02": "AKTIF",
-    "alarm-03": "AKTIF",
-    "alarm-04": "AKTIF",
-    "alarm-05": "AKTIF",
-    "alarm-06": "AKTIF",
+  const [alarmStatuses, setAlarmStatuses] = useState(() => {
+    const stored = localStorage.getItem("sukamanah_alarms");
+    if (stored) {
+      try {
+        return JSON.parse(stored);
+      } catch (e) {
+        // fallback
+      }
+    }
+    return {
+      "alarm-01": "AKTIF",
+      "alarm-02": "AKTIF",
+      "alarm-03": "AKTIF",
+      "alarm-04": "AKTIF",
+      "alarm-05": "AKTIF",
+      "alarm-06": "AKTIF",
+    };
   });
+
+  useEffect(() => {
+    localStorage.setItem("sukamanah_alarms", JSON.stringify(alarmStatuses));
+  }, [alarmStatuses]);
 
   const [hoveredPolygon, setHoveredPolygon] = useState(null);
   const [selectedPolygon, setSelectedPolygon] = useState(null);
@@ -217,6 +234,7 @@ const VillageMap = () => {
         onToggleAlarm={handleToggleAlarm}
         onActivateAllAlarms={handleActivateAllAlarms}
         onDeactivateAllAlarms={handleDeactivateAllAlarms}
+        isAdminMode={isAdminMode}
       />
 
       {/* Main Map View Area */}
@@ -383,6 +401,7 @@ const VillageMap = () => {
           onClose={handleClosePopup}
           alarmStatuses={alarmStatuses}
           onToggleAlarm={handleToggleAlarm}
+          isAdminMode={isAdminMode}
         />
       )}
     </div>

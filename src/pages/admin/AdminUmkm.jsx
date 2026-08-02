@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { getInitialUmkmData } from "../../data/umkmData";
 import { exportToCSV } from "../../utils/exportCsv";
-import { Store, Plus, Download, Trash2, Edit, X, Check, Eye, User } from "lucide-react";
+import { Store, Plus, Download, Trash2, Edit, X, Check, Eye, User, Search } from "lucide-react";
 
 const formatWhatsApp = (num) => {
   if (!num) return "";
@@ -21,6 +21,9 @@ const AdminUmkm = () => {
   const [editingItem, setEditingItem] = useState(null);
   const [showPreviewModal, setShowPreviewModal] = useState(false);
   const [previewItem, setPreviewItem] = useState(null);
+
+  const [search, setSearch] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("Semua");
 
   // Sync to localStorage whenever umkmList changes
   useEffect(() => {
@@ -113,6 +116,24 @@ const AdminUmkm = () => {
     exportToCSV("data_umkm_desa_sukamanah", umkmList, headers);
   };
 
+  const categories = ["Semua", "Makanan", "Minuman", "Fashion", "Kerajinan"];
+
+  const filteredUmkm = umkmList.filter((item) => {
+    // 1. Category Filter
+    if (selectedCategory !== "Semua" && item.category !== selectedCategory) return false;
+
+    // 2. Search Query
+    const query = search.toLowerCase();
+    return (
+      item.name.toLowerCase().includes(query) ||
+      item.owner.toLowerCase().includes(query) ||
+      item.category.toLowerCase().includes(query) ||
+      item.description.toLowerCase().includes(query) ||
+      item.location.toLowerCase().includes(query) ||
+      item.rw.toLowerCase().includes(query)
+    );
+  });
+
   return (
     <div className="space-y-6">
       {/* Top Header */}
@@ -144,9 +165,40 @@ const AdminUmkm = () => {
         </div>
       </div>
 
+      {/* Category Tabs & Search Bar */}
+      <div className="flex flex-col lg:flex-row lg:items-center gap-4 justify-between bg-slate-900 border border-slate-800 p-4 rounded-2xl">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              onClick={() => setSelectedCategory(cat)}
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all border cursor-pointer ${
+                selectedCategory === cat
+                  ? "bg-emerald-500/20 text-emerald-400 border-emerald-500/40 font-bold"
+                  : "bg-slate-950 border-slate-800 text-slate-400 hover:text-white"
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+        
+        <div className="relative w-full lg:w-80">
+          <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Cari nama UMKM, pemilik, wilayah..."
+            className="w-full bg-slate-950 border border-slate-805 rounded-xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+          />
+        </div>
+      </div>
+
       {/* Grid List UMKM */}
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-        {umkmList.map((item) => (
+        {filteredUmkm.length > 0 ? (
+          filteredUmkm.map((item) => (
           <div
             key={item.id}
             className="bg-slate-900 border border-slate-800/80 rounded-2xl overflow-hidden flex flex-col justify-between"
@@ -227,8 +279,13 @@ const AdminUmkm = () => {
               </button>
             </div>
           </div>
-        ))}
-      </div>
+        ))
+      ) : (
+        <div className="col-span-full py-12 text-center bg-slate-900 border border-slate-800 rounded-2xl text-slate-500 text-xs font-semibold">
+          Tidak ada data UMKM yang cocok dengan kriteria pencarian.
+        </div>
+      )}
+    </div>
 
       {/* MODAL: Tambah/Edit UMKM */}
       {showModal && (
@@ -325,14 +382,34 @@ const AdminUmkm = () => {
                   
                   <div className="grid grid-cols-2 gap-3">
                     <div className="col-span-2">
-                      <label className="block text-slate-400 mb-1">URL Gambar (Image)</label>
-                      <input
-                        type="url"
-                        value={formData.image}
-                        onChange={(e) => setFormData({ ...formData, image: e.target.value })}
-                        required
-                        className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white focus:border-green-600 focus:outline-none"
-                      />
+                      <label className="block text-slate-400 mb-1">Foto Produk (File Upload)</label>
+                      <div className="flex items-center gap-3">
+                        {formData.image && (
+                          <img
+                            src={formData.image}
+                            alt="Pratinjau"
+                            className="w-14 h-14 rounded-xl object-cover border border-slate-800 flex-shrink-0"
+                            onError={(e) => {
+                              e.target.src = "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=100&h=100&fit=crop";
+                            }}
+                          />
+                        )}
+                        <input
+                          type="file"
+                          accept="image/*"
+                          onChange={(e) => {
+                            const file = e.target.files[0];
+                            if (file) {
+                              const reader = new FileReader();
+                              reader.onloadend = () => {
+                                setFormData((prev) => ({ ...prev, image: reader.result }));
+                              };
+                              reader.readAsDataURL(file);
+                            }
+                          }}
+                          className="w-full text-xs text-slate-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-slate-800 file:text-white file:cursor-pointer hover:file:bg-slate-700 focus:outline-none"
+                        />
+                      </div>
                     </div>
                   </div>
 

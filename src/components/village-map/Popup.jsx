@@ -19,7 +19,7 @@ import {
   ShieldAlert
 } from "lucide-react";
 
-const PopupMap = ({ data, type = "fasilitas", onClose, alarmStatuses = {}, onToggleAlarm = () => {} }) => {
+const PopupMap = ({ data, type = "fasilitas", onClose, alarmStatuses = {}, onToggleAlarm = () => {}, isAdminMode = false }) => {
   const [cctvTime, setCctvTime] = useState("");
   const [cctvMode, setCctvMode] = useState("live"); // "live" | "replay"
   const [selectedDateTime, setSelectedDateTime] = useState("");
@@ -285,34 +285,46 @@ const PopupMap = ({ data, type = "fasilitas", onClose, alarmStatuses = {}, onTog
 
                 {/* Primary Action Controls: Activate / Deactivate Toggle */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-                  <button
-                    onClick={() => onToggleAlarm(data.id)}
-                    className={`py-2.5 px-4 rounded-xl text-xs font-extrabold flex items-center justify-center gap-2 transition-all shadow-lg ${
-                      isAlarmActive
-                        ? "bg-emerald-600 hover:bg-emerald-500 text-white shadow-emerald-900/40"
-                        : "bg-red-600 hover:bg-red-500 text-white shadow-red-900/40"
-                    }`}
-                  >
-                    {isAlarmActive ? (
-                      <>
-                        <Check className="w-4 h-4" />
-                        <span>NONAKTIFKAN / MATIKAN ALARM</span>
-                      </>
-                    ) : (
-                      <>
-                        <Power className="w-4 h-4" />
-                        <span>AKTIFKAN ALARM DARURAT</span>
-                      </>
-                    )}
-                  </button>
+                  {isAdminMode ? (
+                    <>
+                      <button
+                        onClick={() => onToggleAlarm(data.id)}
+                        className={`py-2.5 px-4 rounded-xl text-xs font-extrabold flex items-center justify-center gap-2 transition-all shadow-lg ${
+                          isAlarmActive
+                            ? "bg-emerald-600 hover:bg-emerald-550 text-white shadow-emerald-900/40"
+                            : "bg-red-600 hover:bg-red-550 text-white shadow-red-900/40"
+                        }`}
+                      >
+                        {isAlarmActive ? (
+                          <>
+                            <Check className="w-4 h-4" />
+                            <span>MATIKAN ALARM</span>
+                          </>
+                        ) : (
+                          <>
+                            <Power className="w-4 h-4" />
+                            <span>AKTIFKAN ALARM</span>
+                          </>
+                        )}
+                      </button>
 
-                  <a
-                    href="tel:08123456789"
-                    className="py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-gray-200 text-xs font-bold transition-all flex items-center justify-center gap-2 border border-white/10"
-                  >
-                    <ShieldAlert className="w-4 h-4 text-amber-400" />
-                    <span>Hubungi Linmas RW</span>
-                  </a>
+                      <a
+                        href="tel:08123456789"
+                        className="py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-gray-200 text-xs font-bold transition-all flex items-center justify-center gap-2 border border-white/10"
+                      >
+                        <ShieldAlert className="w-4 h-4 text-amber-400" />
+                        <span>Hubungi Linmas RW</span>
+                      </a>
+                    </>
+                  ) : (
+                    <a
+                      href="tel:08123456789"
+                      className="col-span-1 sm:col-span-2 py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-gray-200 text-xs font-bold transition-all flex items-center justify-center gap-2 border border-white/10"
+                    >
+                      <ShieldAlert className="w-4 h-4 text-amber-400" />
+                      <span>Hubungi Linmas RW</span>
+                    </a>
+                  )}
                 </div>
               </div>
             ) : isPolygon ? (

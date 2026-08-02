@@ -107,32 +107,7 @@ const MapOverlay = ({ children, onZoomIn, onZoomOut, onResetZoom, zoomLevel, map
             BATAS DESA
           </text>
 
-          {/* SUNGAI CILIWUNG RIVER FLOW */}
-          <path
-            d="M 30 360 Q 120 340 220 375 T 380 375"
-            fill="none"
-            stroke={isLight ? "rgba(2, 132, 199, 0.8)" : "rgba(56, 189, 248, 0.6)"}
-            strokeWidth="3.5"
-            strokeDasharray="8 4"
-            className="animate-river"
-          />
-          <text
-            x="160"
-            y="358"
-            textAnchor="middle"
-            transform="rotate(10, 160, 358)"
-            fill={isLight ? "#0369a1" : "rgba(56, 189, 248, 0.95)"}
-            fontSize="6"
-            fontWeight="800"
-            fontStyle="italic"
-            style={{
-              textShadow: isLight
-                ? "0 0 6px rgba(255,255,255,0.9)"
-                : "0 0 8px rgba(0,0,0,0.95)",
-            }}
-          >
-            Sungai Ciliwung
-          </text>
+
 
           {/* Children (Polygons and Markers) */}
           {children}

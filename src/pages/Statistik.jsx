@@ -217,22 +217,23 @@ const Statistik = () => {
   ];
 
   const pendidikanData = [
-    { label: "SD / Sederajat", value: 1250, color: "orange", icon: BookOpen },
-    { label: "SMP / Sederajat", value: 1180, color: "amber", icon: BookOpen },
-    { label: "SMA / Sederajat", value: 1520, color: "green", icon: BookOpen },
-    { label: "Diploma (D1-D3)", value: 410, color: "teal", icon: GraduationCap },
-    { label: "Sarjana (S1)", value: 880, color: "blue", icon: GraduationCap },
-    { label: "Pascasarjana (S2/S3)", value: 220, color: "purple", icon: Award },
+    { label: "SD / Sederajat", value: wargaData.filter((w) => w.pendidikan === "SD / Sederajat").length, color: "orange", icon: BookOpen },
+    { label: "SMP / Sederajat", value: wargaData.filter((w) => w.pendidikan === "SMP / Sederajat").length, color: "amber", icon: BookOpen },
+    { label: "SMA / Sederajat", value: wargaData.filter((w) => w.pendidikan === "SMA / Sederajat").length, color: "green", icon: BookOpen },
+    { label: "Diploma (D1-D3)", value: wargaData.filter((w) => w.pendidikan === "Diploma (D1-D3)").length, color: "teal", icon: GraduationCap },
+    { label: "Sarjana (S1)", value: wargaData.filter((w) => w.pendidikan === "Sarjana (S1)").length, color: "blue", icon: GraduationCap },
+    { label: "Pascasarjana (S2/S3)", value: wargaData.filter((w) => w.pendidikan === "Pascasarjana (S2/S3)").length, color: "purple", icon: Award },
   ];
   const totalPendidikan = pendidikanData.reduce((s, i) => s + i.value, 0);
 
   const pekerjaanData = [
-    { label: "Petani / Buruh Tani", value: 1400, color: "green", icon: Leaf },
-    { label: "Pedagang & UMKM", value: 890, color: "orange", icon: Store },
-    { label: "Karyawan Swasta", value: 1110, color: "cyan", icon: Briefcase },
-    { label: "Wiraswasta / Jasa", value: 720, color: "purple", icon: TrendingUp },
-    { label: "PNS / TNI / Polri", value: 285, color: "blue", icon: Building2 },
-    { label: "Ibu Rumah Tangga / Lainnya", value: 1435, color: "pink", icon: Heart },
+    { label: "Petani / Buruh Tani", value: wargaData.filter((w) => w.pekerjaan === "Petani / Buruh Tani").length, color: "green", icon: Leaf },
+    { label: "Pedagang & UMKM", value: wargaData.filter((w) => w.pekerjaan === "Pedagang & UMKM").length, color: "orange", icon: Store },
+    { label: "Karyawan Swasta", value: wargaData.filter((w) => w.pekerjaan === "Karyawan Swasta").length, color: "cyan", icon: Briefcase },
+    { label: "Wiraswasta / Jasa", value: wargaData.filter((w) => w.pekerjaan === "Wiraswasta / Jasa").length, color: "purple", icon: TrendingUp },
+    { label: "PNS / TNI / Polri", value: wargaData.filter((w) => w.pekerjaan === "PNS / TNI / Polri").length, color: "blue", icon: Building2 },
+    { label: "Pelajar / Mahasiswa", value: wargaData.filter((w) => w.pekerjaan === "Pelajar / Mahasiswa").length, color: "teal", icon: GraduationCap },
+    { label: "Ibu Rumah Tangga / Lainnya", value: wargaData.filter((w) => w.pekerjaan === "Ibu Rumah Tangga / Lainnya").length, color: "pink", icon: Heart },
   ];
   const totalPekerja = pekerjaanData.reduce((s, i) => s + i.value, 0);
 

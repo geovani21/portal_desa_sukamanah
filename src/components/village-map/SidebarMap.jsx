@@ -40,7 +40,8 @@ const SidebarMap = ({
   alarmStatuses = {},
   onToggleAlarm = () => {},
   onActivateAllAlarms = () => {},
-  onDeactivateAllAlarms = () => {}
+  onDeactivateAllAlarms = () => {},
+  isAdminMode = false
 }) => {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const isLight = mapTheme === "light";
@@ -109,6 +110,13 @@ const SidebarMap = ({
                   <span className={`w-2 h-2 rounded-full animate-ping ${isLight ? "bg-blue-600" : "bg-cyan-400"}`} />
                   Kec. Megamendung • <span className={isLight ? "text-slate-500 font-normal" : "text-cyan-300/80 font-normal"}>Bogor</span>
                 </p>
+                <div className={`text-[10px] inline-block font-extrabold mt-2 px-2.5 py-1 rounded-lg border ${
+                  isLight
+                    ? "bg-slate-100 border-slate-200 text-slate-700"
+                    : "bg-cyan-950/40 border-cyan-800/30 text-cyan-300 shadow-[0_0_10px_rgba(6,182,212,0.1)]"
+                }`}>
+                  Luas Wilayah: 4,52 km² (452 Ha)
+                </div>
               </div>
 
               <div className="flex items-center gap-1.5">
@@ -203,35 +211,39 @@ const SidebarMap = ({
               </div>
             </div>
 
-            {/* Quick Bulk Toggle Switches */}
-            <div className="grid grid-cols-2 gap-1.5 mt-2.5 pt-2 border-t border-red-900/20">
-              <button
-                onClick={onActivateAllAlarms}
-                className="py-1.5 px-2 rounded-lg bg-red-600 hover:bg-red-500 text-white text-[10px] font-bold flex items-center justify-center gap-1 transition-all"
-              >
-                <Power className="w-3 h-3" />
-                Aktifkan Semua
-              </button>
-              <button
-                onClick={onDeactivateAllAlarms}
-                className="py-1.5 px-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-bold flex items-center justify-center gap-1 transition-all"
-              >
-                <Check className="w-3 h-3" />
-                Matikan Semua
-              </button>
-            </div>
-            
-            <button
-              onClick={onEmergencyClick}
-              className={`mt-2 w-full py-2 px-3 rounded-xl text-white text-xs font-extrabold transition-all duration-200 flex items-center justify-center gap-2 tracking-wide ${
-                isLight
-                  ? "bg-red-600 hover:bg-red-700 shadow-md shadow-red-200"
-                  : "bg-gradient-to-r from-red-600 via-rose-600 to-red-600 hover:from-red-500 hover:to-rose-500 shadow-[0_0_15px_rgba(225,29,72,0.4)]"
-              }`}
-            >
-              <Radio className="w-3.5 h-3.5 text-white animate-pulse" />
-              TINDAKAN DARURAT
-            </button>
+            {/* Quick Bulk Toggle Switches & Actions (Admin Only) */}
+            {isAdminMode && (
+              <>
+                <div className="grid grid-cols-2 gap-1.5 mt-2.5 pt-2 border-t border-red-900/20">
+                  <button
+                    onClick={onActivateAllAlarms}
+                    className="py-1.5 px-2 rounded-lg bg-red-600 hover:bg-red-500 text-white text-[10px] font-bold flex items-center justify-center gap-1 transition-all"
+                  >
+                    <Power className="w-3 h-3" />
+                    Aktifkan Semua
+                  </button>
+                  <button
+                    onClick={onDeactivateAllAlarms}
+                    className="py-1.5 px-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-bold flex items-center justify-center gap-1 transition-all"
+                  >
+                    <Check className="w-3 h-3" />
+                    Matikan Semua
+                  </button>
+                </div>
+                
+                <button
+                  onClick={onEmergencyClick}
+                  className={`mt-2 w-full py-2 px-3 rounded-xl text-white text-xs font-extrabold transition-all duration-200 flex items-center justify-center gap-2 tracking-wide ${
+                    isLight
+                      ? "bg-red-600 hover:bg-red-700 shadow-md shadow-red-200"
+                      : "bg-gradient-to-r from-red-600 via-rose-600 to-red-600 hover:from-red-500 hover:to-rose-500 shadow-[0_0_15px_rgba(225,29,72,0.4)]"
+                  }`}
+                >
+                  <Radio className="w-3.5 h-3.5 text-white animate-pulse" />
+                  TINDAKAN DARURAT
+                </button>
+              </>
+            )}
           </div>
 
           {/* LAYAR PETA */}
@@ -365,27 +377,37 @@ const SidebarMap = ({
                       </div>
                     </div>
 
-                    {/* Interactive Individual Toggle Button */}
-                    <button
-                      onClick={() => onToggleAlarm(alarm.id)}
-                      className={`ml-2 px-2 py-1 rounded-lg text-[10px] font-extrabold flex items-center gap-1 transition-all flex-shrink-0 ${
+                    {/* Interactive Individual Toggle Button (Admin Only) */}
+                    {isAdminMode ? (
+                      <button
+                        onClick={() => onToggleAlarm(alarm.id)}
+                        className={`ml-2 px-2 py-1 rounded-lg text-[10px] font-extrabold flex items-center gap-1 transition-all flex-shrink-0 cursor-pointer ${
+                          isAktif
+                            ? "bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm"
+                            : "bg-red-600 hover:bg-red-500 text-white shadow-sm"
+                        }`}
+                      >
+                        {isAktif ? (
+                          <>
+                            <Check className="w-3 h-3" />
+                            <span>Matikan</span>
+                          </>
+                        ) : (
+                          <>
+                            <Power className="w-3 h-3" />
+                            <span>Aktifkan</span>
+                          </>
+                        )}
+                      </button>
+                    ) : (
+                      <span className={`ml-2 px-2.5 py-0.5 rounded-lg text-[9px] font-extrabold tracking-wide flex-shrink-0 ${
                         isAktif
-                          ? "bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm"
-                          : "bg-red-600 hover:bg-red-500 text-white shadow-sm"
-                      }`}
-                    >
-                      {isAktif ? (
-                        <>
-                          <Check className="w-3 h-3" />
-                          <span>Matikan</span>
-                        </>
-                      ) : (
-                        <>
-                          <Power className="w-3 h-3" />
-                          <span>Aktifkan</span>
-                        </>
-                      )}
-                    </button>
+                          ? "bg-red-500/25 text-red-400 border border-red-500/30 animate-pulse"
+                          : "bg-emerald-500/15 text-emerald-400 border border-emerald-500/20"
+                      }`}>
+                        {isAktif ? "DARURAT" : "AMAN"}
+                      </span>
+                    )}
                   </div>
                 );
               })}

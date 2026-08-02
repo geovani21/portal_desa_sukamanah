@@ -121,6 +121,7 @@ const AppRoutes = () => {
           <Route path="laporan" element={<AdminLaporan />} />
           <Route path="umkm" element={<AdminUmkm />} />
           <Route path="berita" element={<AdminBerita />} />
+          <Route path="peta" element={<VillageMapPage />} />
         </Route>
       </Routes>
     </AnimatePresence>

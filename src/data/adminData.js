@@ -48,9 +48,38 @@ export const initialWargaData = Array.from({ length: 105 }, (_, i) => {
   const nik = `32010${rwNum}${birthDay}${birthMonth}${birthYear}000${(i % 9) + 1}`;
   const kk = `32010123041000${(10 + i).toString()}`;
 
-  const usia = 18 + (i * 3) % 60;
+  const usia = 5 + (i * 3) % 70;
   const bpjsOptions = ["Aktif (KIS)", "Aktif (Mandiri)", "Tidak Aktif"];
   const bpjs = bpjsOptions[i % 3];
+
+  const pendidikanOptions = [
+    "SD / Sederajat",
+    "SMP / Sederajat",
+    "SMA / Sederajat",
+    "Diploma (D1-D3)",
+    "Sarjana (S1)",
+    "Pascasarjana (S2/S3)"
+  ];
+  let pendidikan = "SD / Sederajat";
+  if (usia >= 22) {
+    pendidikan = pendidikanOptions[i % pendidikanOptions.length];
+  } else if (usia >= 18) {
+    pendidikan = "SMA / Sederajat";
+  } else if (usia >= 12) {
+    pendidikan = "SMP / Sederajat";
+  } else {
+    pendidikan = "SD / Sederajat";
+  }
+
+  const pekerjaanOptions = [
+    "Petani / Buruh Tani",
+    "Pedagang & UMKM",
+    "Karyawan Swasta",
+    "Wiraswasta / Jasa",
+    "PNS / TNI / Polri",
+    "Ibu Rumah Tangga / Lainnya"
+  ];
+  const pekerjaan = usia < 18 ? "Pelajar / Mahasiswa" : pekerjaanOptions[i % pekerjaanOptions.length];
 
   return {
     id,
@@ -62,6 +91,8 @@ export const initialWargaData = Array.from({ length: 105 }, (_, i) => {
     usia,
     bpjs,
     kk,
+    pendidikan,
+    pekerjaan,
   };
 });
 
@@ -121,7 +152,19 @@ export const initialBeritaAdminData = beritaDataList.map((b) => ({
 export const getInitialWargaData = () => {
   const storedWarga = localStorage.getItem("sukamanah_warga");
   if (storedWarga) {
-    return JSON.parse(storedWarga);
+    try {
+      const parsed = JSON.parse(storedWarga);
+      const needsMigration = parsed.some(
+        (w) => !w.kk || w.kk === w.nik || !w.pendidikan || !parsed.some((x) => x.pekerjaan === "Pelajar / Mahasiswa")
+      );
+      if (needsMigration) {
+        localStorage.setItem("sukamanah_warga", JSON.stringify(initialWargaData));
+        return initialWargaData;
+      }
+      return parsed;
+    } catch (e) {
+      return initialWargaData;
+    }
   } else {
     localStorage.setItem("sukamanah_warga", JSON.stringify(initialWargaData));
     return initialWargaData;

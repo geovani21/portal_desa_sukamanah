@@ -12,7 +12,8 @@ import {
   Menu,
   X,
   ChevronRight,
-  ExternalLink
+  ExternalLink,
+  Map
 } from "lucide-react";
 
 const AdminLayout = () => {
@@ -53,6 +54,7 @@ const AdminLayout = () => {
     { name: "Laporan Pengaduan", path: "/admin/laporan", icon: FileText },
     { name: "Manajemen UMKM", path: "/admin/umkm", icon: Store },
     { name: "Manajemen Berita", path: "/admin/berita", icon: Newspaper },
+    { name: "Peta Wilayah", path: "/admin/peta", icon: Map },
   ];
 
   return (
