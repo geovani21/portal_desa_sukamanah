@@ -72,9 +72,9 @@ export const mapMarkers = [
   { id: "lapangan-rw05", name: "Lapangan RW 05", category: "Lapangan", icon: "TreePine", x: 280, y: 285, color: "#16a34a", description: "Lapangan Olahraga RW 05" },
   { id: "pos-ronda", name: "Pos Ronda", category: "Pos Ronda", icon: "Shield", x: 260, y: 175, color: "#ea580c", description: "Pos Keamanan Lingkungan RW 02" },
   { id: "cctv-01", name: "CCTV Utama RW 01", category: "CCTV", icon: "Camera", x: 172, y: 65, color: "#06b6d4", description: "Kamera Pengawas Akses Masuk RW 01" },
-  { id: "cctv-02", name: "CCTV Simpang RW 03", category: "CCTV", icon: "Camera", x: 330, y: 105, color: "#06b6d4", description: "Kamera Pemantau Area RW 03" },
-  { id: "cctv-03", name: "CCTV Lapangan RW 04", category: "CCTV", icon: "Camera", x: 160, y: 240, color: "#06b6d4", description: "Kamera Pemantau Posyandu & RW 04" },
-  { id: "cctv-04", name: "CCTV Gerbang RW 05", category: "CCTV", icon: "Camera", x: 312, y: 325, color: "#06b6d4", description: "Kamera Pemantau Pertigaan RW 05" },
+  { id: "cctv-02", name: "CCTV Mushola RW 03", category: "CCTV", icon: "Camera", x: 330, y: 105, color: "#06b6d4", description: "Kamera Pemantau Area Mushola RW 03" },
+  { id: "cctv-03", name: "CCTV Posyandu RW 04", category: "CCTV", icon: "Camera", x: 160, y: 240, color: "#06b6d4", description: "Kamera Pemantau Posyandu & RW 04" },
+  { id: "cctv-04", name: "CCTV Gerbang RW 05", category: "CCTV", icon: "Camera", x: 312, y: 325, color: "#06b6d4", description: "Kamera Pemantau Gerbang Utama RW 05" },
 ];
 
 export const layerCategories = [

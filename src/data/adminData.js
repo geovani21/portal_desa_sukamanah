@@ -110,19 +110,19 @@ export const initialLaporanData = [
 // 3. Aparat Pemerintahan Data (14 Aparat Desa Lengkap dari Struktur Resmi)
 export const initialAparatData = [
   { id: "APR-01", ranking: 1, nama: "Hj. Irmayani, S.H.", jabatan: "Kepala Desa", telepon: "0812-3456-7890", status: "Aktif", foto: "https://cdn.digitaldesa.com/uploads/profil/32.01.26.2007/staff/3dd608cda6e6695788c30419ea37aa55.jpg" },
-  { id: "APR-02", ranking: 2, nama: "Ade Rohmanudden", jabatan: "Sekretaris Desa", telepon: "0813-4567-8901", status: "Aktif", foto: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=center" },
-  { id: "APR-03", ranking: 3, nama: "Muhamad Daerobi", jabatan: "Kasi Pemerintahan", telepon: "0814-5678-9012", status: "Aktif", foto: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&h=400&fit=crop&crop=center" },
-  { id: "APR-04", ranking: 4, nama: "Ikawati", jabatan: "Kasi Kesejahteraan", telepon: "0815-6789-0123", status: "Aktif", foto: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=400&fit=crop&crop=center" },
-  { id: "APR-05", ranking: 5, nama: "Zenal Mutaqin, S.Pd", jabatan: "Kasi Pelayanan", telepon: "0816-7890-1234", status: "Aktif", foto: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&h=400&fit=crop&crop=center" },
-  { id: "APR-06", ranking: 6, nama: "Siti Ulfa Lestari, S.M.", jabatan: "Kaur Keuangan", telepon: "0817-8901-2345", status: "Aktif", foto: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400&h=400&fit=crop&crop=center" },
-  { id: "APR-07", ranking: 7, nama: "Supriatna", jabatan: "Kaur Umum & TU", telepon: "0819-0123-4567", status: "Aktif", foto: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop&crop=center" },
-  { id: "APR-08", ranking: 8, nama: "Ikbal Bahtiar", jabatan: "Kaur Perencanaan", telepon: "0818-9012-3456", status: "Aktif", foto: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=400&fit=crop&crop=center" },
-  { id: "APR-09", ranking: 9, nama: "Jaji", jabatan: "Kasatgas Linmas", telepon: "0825-5678-9012", status: "Aktif", foto: "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?w=400&h=400&fit=crop&crop=center" },
-  { id: "APR-10", ranking: 10, nama: "Hasan", jabatan: "Ulu-Ulu", telepon: "0826-7890-1234", status: "Aktif", foto: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&h=400&fit=crop&crop=center" },
-  { id: "APR-11", ranking: 11, nama: "M. Wahyunadin & H. Hupni", jabatan: "P2N", telepon: "0827-8901-2345", status: "Aktif", foto: "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=400&h=400&fit=crop&crop=center" },
-  { id: "APR-12", ranking: 12, nama: "Udin Saepudin", jabatan: "Kepala Dusun I", telepon: "0821-1234-5678", status: "Aktif", foto: "https://images.unsplash.com/photo-1556157382-97eda2d62296?w=400&h=400&fit=crop&crop=center" },
-  { id: "APR-13", ranking: 13, nama: "Ujang Sapei", jabatan: "Kepala Dusun II", telepon: "0822-2345-6789", status: "Aktif", foto: "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=400&h=400&fit=crop&crop=center" },
-  { id: "APR-14", ranking: 14, nama: "Prastyawan", jabatan: "Kepala Dusun III", telepon: "0823-3456-7890", status: "Aktif", foto: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400&h=400&fit=crop&crop=center" },
+  { id: "APR-02", ranking: 2, nama: "Ade Rohmanudden", jabatan: "Sekretaris Desa", telepon: "0813-4567-8901", status: "Aktif", foto: "/aparat_ade.png" },
+  { id: "APR-03", ranking: 3, nama: "Muhamad Daerobi", jabatan: "Kasi Pemerintahan", telepon: "0814-5678-9012", status: "Aktif", foto: "/aparat_daerobi.png" },
+  { id: "APR-04", ranking: 4, nama: "Ikawati", jabatan: "Kasi Kesejahteraan", telepon: "0815-6789-0123", status: "Aktif", foto: "/aparat_ikawati.png" },
+  { id: "APR-05", ranking: 5, nama: "Zenal Mutaqin, S.Pd", jabatan: "Kasi Pelayanan", telepon: "0816-7890-1234", status: "Aktif", foto: "/aparat_zenal.png" },
+  { id: "APR-06", ranking: 6, nama: "Siti Ulfa Lestari, S.M.", jabatan: "Kaur Keuangan", telepon: "0817-8901-2345", status: "Aktif", foto: "/aparat_ulfa.png" },
+  { id: "APR-07", ranking: 7, nama: "Supriatna", jabatan: "Kaur Umum & TU", telepon: "0819-0123-4567", status: "Aktif", foto: "/aparat_supriatna.png" },
+  { id: "APR-08", ranking: 8, nama: "Ikbal Bahtiar", jabatan: "Kaur Perencanaan", telepon: "0818-9012-3456", status: "Aktif", foto: "/aparat_ikbal.png" },
+  { id: "APR-09", ranking: 9, nama: "Jaji", jabatan: "Kasatgas Linmas", telepon: "0825-5678-9012", status: "Aktif", foto: "/aparat_jaji.png" },
+  { id: "APR-10", ranking: 10, nama: "Hasan", jabatan: "Ulu-Ulu", telepon: "0826-7890-1234", status: "Aktif", foto: "/aparat_hasan.png" },
+  { id: "APR-11", ranking: 11, nama: "M. Wahyunadin & H. Hupni", jabatan: "P2N", telepon: "0827-8901-2345", status: "Aktif", foto: "/aparat_wahyunadin.png" },
+  { id: "APR-12", ranking: 12, nama: "Udin Saepudin", jabatan: "Kepala Dusun I", telepon: "0821-1234-5678", status: "Aktif", foto: "/aparat_daerobi.png" },
+  { id: "APR-13", ranking: 13, nama: "Ujang Sapei", jabatan: "Kepala Dusun II", telepon: "0822-2345-6789", status: "Aktif", foto: "/aparat_zenal.png" },
+  { id: "APR-14", ranking: 14, nama: "Prastyawan", jabatan: "Kepala Dusun III", telepon: "0823-3456-7890", status: "Aktif", foto: "/aparat_ade.png" },
 ];
 
 // 4. UMKM Data (Derived 100% directly from umkmDataList)
@@ -176,10 +176,10 @@ export const getInitialAparatData = () => {
   if (storedAparat) {
     try {
       const parsed = JSON.parse(storedAparat);
-      // Auto-update jika nama aparat kedua tidak sama dengan "Ade Rohmanudden" atau foto Kades masih menggunakan Unsplash
+      // Auto-update jika nama aparat kedua tidak sama dengan "Ade Rohmanudden" atau ada foto aparat yang masih menggunakan Unsplash
       if (
         (parsed[1] && parsed[1].nama !== "Ade Rohmanudden") ||
-        (parsed[0] && parsed[0].foto.includes("unsplash.com"))
+        parsed.some(aparat => aparat.foto.includes("unsplash.com"))
       ) {
         localStorage.setItem("sukamanah_aparat", JSON.stringify(initialAparatData));
         return initialAparatData;
