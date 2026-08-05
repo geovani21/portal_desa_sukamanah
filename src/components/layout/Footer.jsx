@@ -36,12 +36,14 @@ const Footer = () => {
             className="space-y-4"
           >
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-gradient-to-br from-green-600 to-emerald-500 rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-lg">
-                SUK
-              </div>
+              <img 
+                src="https://cdn.digitaldesa.com/uploads/profil/32.01.26.2007/common/300_bogor.png" 
+                alt="Logo Desa Sukamanah" 
+                className="w-10 h-10 object-contain" 
+              />
               <div>
                 <span className="text-lg font-bold text-white">
-                  Portal Desa <span className="text-emerald-400">Digital</span>
+                  Portal Desa <span className="text-emerald-400">Wisata</span>
                 </span>
                 <p className="text-xs text-slate-400 -mt-0.5">Desa Sukamanah</p>
               </div>
@@ -135,7 +137,7 @@ const Footer = () => {
                   to="/village-map"
                   className="text-slate-400 hover:text-emerald-400 transition-colors duration-200 flex items-center gap-2"
                 >
-                  <span className="w-1.5 h-1.5 bg-cyan-400 rounded-full" />
+                  <span className="w-1.5 h-1.5 bg-teal-400 rounded-full" />
                   Peta Interaktif Smart Village
                 </Link>
               </li>

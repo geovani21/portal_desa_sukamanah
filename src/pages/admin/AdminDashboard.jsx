@@ -82,7 +82,7 @@ const AdminDashboard = () => {
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-400">Total Penduduk</span>
-            <div className="w-10 h-10 bg-blue-500/10 border border-blue-500/30 rounded-xl flex items-center justify-center text-blue-400">
+            <div className="w-10 h-10 bg-emerald-500/10 border border-emerald-500/30 rounded-xl flex items-center justify-center text-emerald-400">
               <Users className="w-5 h-5" />
             </div>
           </div>
@@ -183,7 +183,7 @@ const AdminDashboard = () => {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
           <div className="p-3 bg-slate-950/60 rounded-xl border border-slate-800">
             <span className="text-[10px] text-slate-400">Rasio Laki-laki</span>
-            <p className="text-lg font-black text-blue-400 mt-0.5">{maleCount} Warga ({Math.round((maleCount / wargaList.length) * 100)}%)</p>
+            <p className="text-lg font-black text-emerald-400 mt-0.5">{maleCount} Warga ({Math.round((maleCount / wargaList.length) * 100)}%)</p>
           </div>
           <div className="p-3 bg-slate-950/60 rounded-xl border border-slate-800">
             <span className="text-[10px] text-slate-400">Rasio Perempuan</span>
@@ -237,7 +237,7 @@ const AdminDashboard = () => {
         {/* Data Warga Terbaru */}
         <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5">
           <h3 className="text-sm font-bold text-white mb-4 flex items-center gap-2">
-            <Users className="w-4 h-4 text-blue-400" />
+            <Users className="w-4 h-4 text-emerald-400" />
             <span>Sampel Kependudukan Warga (105 Total)</span>
           </h3>
           <div className="space-y-2">

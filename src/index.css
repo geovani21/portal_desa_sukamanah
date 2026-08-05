@@ -9,7 +9,7 @@
   --color-primary-dark: #047857;
   --color-primary-light: #10b981;
   --color-primary-50: #ecfdf5;
-  --color-accent: #06b6d4;
+  --color-accent: #10b981;
   --font-sans: "Poppins", "Inter", system-ui, -apple-system, sans-serif;
   --scrollbar-width: 6px;
   --scrollbar-track: #f1f5f9;
@@ -22,8 +22,8 @@
   --bg-primary: #f8fafc;
   --bg-card: #ffffff;
   --border-color: #e2e8f0;
-  --glow-cyan: rgba(6,182,212,0.3);
-  --glow-cyan-strong: rgba(6,182,212,0.6);
+  --glow-cyan: rgba(16,185,129,0.3);
+  --glow-cyan-strong: rgba(16,185,129,0.6);
   --text-primary: #0f172a;
   --text-secondary: #475569;
   --text-muted: #64748b;
@@ -39,8 +39,8 @@
   --bg-primary: #040812;
   --bg-card: #091122;
   --border-color: rgba(255,255,255,0.08);
-  --glow-cyan: rgba(0,180,255,0.5);
-  --glow-cyan-strong: rgba(0,180,255,0.8);
+  --glow-cyan: rgba(16,185,129,0.5);
+  --glow-cyan-strong: rgba(16,185,129,0.8);
   --text-primary: #f8fafc;
   --text-secondary: #94a3b8;
   --text-muted: #64748b;
@@ -357,3 +357,31 @@ p {
   scrollbar-width: thin;
   scrollbar-color: var(--color-primary, #059669) transparent;
 }
+
+/* ===== Green/Emerald CTA Helper Styles ===== */
+.cta-blue {
+  background-color: #059669 !important;
+  color: #ffffff !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.cta-blue:hover {
+  background-color: #047857 !important;
+  box-shadow: 0 10px 20px -3px rgba(5, 150, 105, 0.4) !important;
+  transform: translateY(-2px) !important;
+}
+
+.cta-blue-outline {
+  background-color: transparent !important;
+  color: #10b981 !important;
+  border-color: #10b981 !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.cta-blue-outline:hover {
+  background-color: rgba(16, 185, 129, 0.08) !important;
+  border-color: #059669 !important;
+  color: #059669 !important;
+  transform: translateY(-2px) !important;
+}
+

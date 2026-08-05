@@ -47,7 +47,7 @@ const UmkmUnggulan = () => {
         >
           <div className="text-center sm:text-left">
             <h2 className={`text-2xl md:text-3xl lg:text-4xl font-bold mb-2 ${isDark ? "text-white" : "text-gray-900"}`}>
-              UMKM <span className="text-green-600">Unggulan</span>
+              UMKM <span className="text-emerald-600">Unggulan</span>
             </h2>
             <p className={`text-sm md:text-base ${isDark ? "text-slate-400" : "text-gray-600"}`}>
               Produk lokal berkualitas dari Desa Sukamanah
@@ -76,10 +76,10 @@ const UmkmUnggulan = () => {
               onClick={() => setActiveCategory(category)}
               className={`px-4 py-2 text-xs font-bold rounded-full transition-all duration-300 ${
                 activeCategory === category
-                  ? "bg-green-600 text-white shadow-md"
+                  ? "bg-emerald-600 text-white shadow-md"
                   : isDark
                   ? "bg-slate-900 text-slate-300 hover:bg-slate-800"
-                  : "bg-gray-100 text-gray-700 hover:bg-green-100 hover:text-green-600"
+                  : "bg-gray-100 text-gray-700 hover:bg-emerald-100 hover:text-emerald-600"
               }`}
             >
               {category}
@@ -112,7 +112,7 @@ const UmkmUnggulan = () => {
                 className={`group rounded-2xl shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden border ${
                   isDark
                     ? "bg-slate-900 border-slate-800 hover:border-emerald-500/40 text-white"
-                    : "bg-white border-gray-100 hover:border-green-200 text-gray-900"
+                    : "bg-white border-gray-100 hover:border-emerald-200 text-gray-900"
                 }`}
               >
                 <div className="block cursor-pointer" onClick={() => setSelectedUmkm(item)}>
@@ -123,14 +123,14 @@ const UmkmUnggulan = () => {
                       className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                       loading="lazy"
                     />
-                    <div className="absolute top-3 left-3 bg-green-600/90 text-white text-xs font-semibold px-3 py-1 rounded-full backdrop-blur-sm">
+                    <div className="absolute top-3 left-3 bg-emerald-600/90 text-white text-xs font-semibold px-3 py-1 rounded-full backdrop-blur-sm">
                       {item.category}
                     </div>
                   </div>
 
                   <div className="p-5">
                     <h3 className={`text-lg font-bold mb-1 transition-colors duration-300 line-clamp-1 ${
-                      isDark ? "text-white group-hover:text-emerald-400" : "text-gray-900 group-hover:text-green-600"
+                      isDark ? "text-white group-hover:text-emerald-400" : "text-gray-900 group-hover:text-emerald-600"
                     }`}>
                       {item.name}
                     </h3>

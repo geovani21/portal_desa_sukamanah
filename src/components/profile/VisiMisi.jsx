@@ -51,8 +51,8 @@ const VisiMisi = () => {
               isDark ? "bg-slate-900 border-slate-800 text-white" : "bg-white border-gray-100 text-gray-900"
             }`}>
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-12 bg-blue-500/10 rounded-xl flex items-center justify-center">
-                  <Target className="w-6 h-6 text-blue-500" />
+                <div className="w-12 h-12 bg-emerald-500/10 rounded-xl flex items-center justify-center">
+                  <Target className="w-6 h-6 text-emerald-500" />
                 </div>
                 <h3 className="text-xl md:text-2xl font-bold">Visi</h3>
               </div>

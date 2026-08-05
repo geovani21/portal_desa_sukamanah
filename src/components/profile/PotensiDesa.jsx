@@ -29,9 +29,9 @@ const PotensiDesa = () => {
       name: "Perikanan Air Tawar",
       description: "Potensi perikanan air tawar dengan kolam ikan dan budidaya lele, nila, dan gurami.",
       icon: Fish,
-      color: "blue",
-      bgColor: "bg-blue-500/10",
-      iconColor: "text-blue-500",
+      color: "emerald",
+      bgColor: "bg-emerald-500/10",
+      iconColor: "text-emerald-500",
     },
     {
       id: 4,

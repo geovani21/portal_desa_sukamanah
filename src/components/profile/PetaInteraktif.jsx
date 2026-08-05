@@ -51,8 +51,8 @@ const PetaInteraktif = () => {
             <p className="text-xs text-gray-400 font-medium">Total Penduduk</p>
           </div>
 
-          <div className="bg-[#080e1c] rounded-2xl p-5 text-center border border-cyan-950/80 shadow-lg hover:border-blue-500/30 transition-all">
-            <div className="w-10 h-10 bg-blue-950/60 rounded-xl flex items-center justify-center mx-auto mb-3 text-blue-400 border border-blue-500/30">
+          <div className="bg-[#080e1c] rounded-2xl p-5 text-center border border-cyan-950/80 shadow-lg hover:border-emerald-500/30 transition-all">
+            <div className="w-10 h-10 bg-emerald-950/60 rounded-xl flex items-center justify-center mx-auto mb-3 text-emerald-400 border border-emerald-500/30">
               <Home className="w-5 h-5" />
             </div>
             <p className="text-2xl md:text-3xl font-extrabold text-white mb-0.5">{desaInfo.families}</p>
@@ -99,7 +99,7 @@ const PetaInteraktif = () => {
               <div className="hidden sm:block w-px h-10 bg-gray-800" />
 
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-blue-950 rounded-xl flex items-center justify-center text-blue-400 border border-blue-500/30 flex-shrink-0">
+                <div className="w-10 h-10 bg-emerald-950 rounded-xl flex items-center justify-center text-emerald-400 border border-emerald-500/30 flex-shrink-0">
                   <Navigation className="w-5 h-5" />
                 </div>
                 <div>

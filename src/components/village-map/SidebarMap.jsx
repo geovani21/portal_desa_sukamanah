@@ -96,7 +96,7 @@ const SidebarMap = ({
         } ${isMobileOpen ? "left-0" : "-left-[360px] lg:left-0"} top-0`}
       >
         {/* Top Accent Strip */}
-        <div className={`h-1 w-full ${isLight ? "bg-gradient-to-r from-blue-600 via-emerald-500 to-indigo-600" : "bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-500 shadow-[0_0_10px_rgba(6,182,212,0.8)]"}`} />
+        <div className={`h-1 w-full ${isLight ? "bg-gradient-to-r from-emerald-600 via-teal-500 to-green-600" : "bg-gradient-to-r from-emerald-500 via-teal-500 to-green-500 shadow-[0_0_10px_rgba(16,185,129,0.8)]"}`} />
 
         <div className="p-4 overflow-y-auto space-y-4 custom-scrollbar flex-1">
           {/* Header Section */}
@@ -106,9 +106,9 @@ const SidebarMap = ({
                 <h2 className={`text-xl font-extrabold tracking-tight leading-tight ${isLight ? "text-slate-900" : "text-white"}`}>
                   Peta Desa Sukamanah
                 </h2>
-                <p className={`text-xs font-semibold mt-1 flex items-center gap-1.5 ${isLight ? "text-blue-600" : "text-cyan-400"}`}>
-                  <span className={`w-2 h-2 rounded-full animate-ping ${isLight ? "bg-blue-600" : "bg-cyan-400"}`} />
-                  Kec. Megamendung • <span className={isLight ? "text-slate-500 font-normal" : "text-cyan-300/80 font-normal"}>Bogor</span>
+                <p className={`text-xs font-semibold mt-1 flex items-center gap-1.5 ${isLight ? "text-emerald-600" : "text-emerald-400"}`}>
+                  <span className={`w-2 h-2 rounded-full animate-ping ${isLight ? "bg-emerald-600" : "bg-emerald-400"}`} />
+                  Kec. Megamendung • <span className={isLight ? "text-slate-500 font-normal" : "text-emerald-300/80 font-normal"}>Bogor</span>
                 </p>
                 <div className={`text-[10px] inline-block font-extrabold mt-2 px-2.5 py-1 rounded-lg border ${
                   isLight
@@ -149,7 +149,7 @@ const SidebarMap = ({
 
           {/* Interactive Search Bar */}
           <div className="relative">
-            <Search className={`w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 ${isLight ? "text-slate-400" : "text-cyan-400"}`} />
+            <Search className={`w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 ${isLight ? "text-slate-400" : "text-emerald-400"}`} />
             <input
               type="text"
               value={searchQuery}
@@ -157,8 +157,8 @@ const SidebarMap = ({
               placeholder="Cari lokasi, CCTV, RW, fasilitas..."
               className={`w-full text-xs transition-all pl-9 pr-8 py-2.5 rounded-xl border ${
                 isLight
-                  ? "bg-slate-50 text-slate-800 placeholder-slate-400 border-slate-300 focus:outline-none focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-100"
-                  : "bg-[#050a17] text-white placeholder-gray-400 border-cyan-900/60 focus:outline-none focus:border-cyan-400 focus:shadow-[0_0_15px_rgba(6,182,212,0.3)]"
+                  ? "bg-slate-50 text-slate-800 placeholder-slate-400 border-slate-300 focus:outline-none focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-100"
+                  : "bg-[#05170d] text-white placeholder-gray-400 border-emerald-900/60 focus:outline-none focus:border-emerald-400 focus:shadow-[0_0_15px_rgba(16,185,129,0.3)]"
               }`}
             />
             {searchQuery && (
@@ -311,7 +311,8 @@ const SidebarMap = ({
             </h3>
             <div className="grid grid-cols-1 gap-1">
               {[
-                { type: "Balai Desa", label: "Balai Desa", icon: Building2, bgColor: "bg-blue-500/20 text-blue-500 border-blue-500/40" },
+                { type: "Balai Desa", label: "Balai Desa", icon: Building2, bgColor: "bg-emerald-500/20 text-emerald-500 border-emerald-500/40" },
+                { type: "Wisata", label: "Destinasi Wisata", icon: TreePine, bgColor: "bg-emerald-500/20 text-emerald-500 border-emerald-500/40" },
                 { type: "Lapangan", label: "Lapangan", icon: TreePine, bgColor: "bg-emerald-500/20 text-emerald-500 border-emerald-500/40" },
                 { type: "Sekolah", label: "Sekolah", icon: GraduationCap, bgColor: "bg-purple-500/20 text-purple-500 border-purple-500/40" },
                 { type: "Masjid", label: "Masjid", icon: Building2, bgColor: "bg-amber-500/20 text-amber-500 border-amber-500/40" },
@@ -323,11 +324,11 @@ const SidebarMap = ({
                   className={`flex items-center justify-between p-1.5 px-2.5 rounded-lg border text-xs text-left transition-all ${
                     isLight
                       ? activeCategoryFilter === item.type
-                        ? "bg-blue-50 border-blue-400 text-blue-800 font-bold"
+                        ? "bg-emerald-50 border-emerald-400 text-emerald-800 font-bold"
                         : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100"
                       : activeCategoryFilter === item.type
-                        ? "bg-cyan-900/40 border-cyan-400 text-white font-bold"
-                        : "bg-white/[0.02] border-white/5 text-gray-300 hover:border-cyan-500/30"
+                        ? "bg-emerald-900/40 border-emerald-400 text-white font-bold"
+                        : "bg-white/[0.02] border-white/5 text-gray-300 hover:border-emerald-500/30"
                   }`}
                 >
                   <div className="flex items-center gap-2">

@@ -111,7 +111,7 @@ const PengajuanDokumen = () => {
               : "bg-white border-gray-100 text-gray-900"
           }`}
         >
-          <div className="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-5">
+          <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-5">
             <CheckCircle2 className="w-9 h-9" />
           </div>
           <h2 className="text-2xl font-bold mb-2">Pengaduan Terkirim!</h2>
@@ -122,13 +122,13 @@ const PengajuanDokumen = () => {
             isDark ? "bg-slate-950 border-slate-800" : "bg-gray-50 border-gray-100"
           }`}>
             <p className="text-xs text-gray-500 mb-1">Nomor Registrasi Laporan:</p>
-            <p className="text-base font-bold text-green-500 font-mono">
+            <p className="text-base font-bold text-emerald-500 font-mono">
               PGD-SUK-{String(Math.floor(Math.random() * 89999 + 10000))}
             </p>
           </div>
           <button
             onClick={() => setIsSuccess(false)}
-            className="w-full py-3 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-xl transition-colors shadow-md text-sm"
+            className="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl transition-colors shadow-md text-sm"
           >
             Kirim Pengaduan Lainnya
           </button>
@@ -150,7 +150,7 @@ const PengajuanDokumen = () => {
           className="text-center mb-8"
         >
           <h1 className="text-2xl md:text-3xl font-extrabold mb-2">
-            Form <span className="text-green-600">Pengaduan Warga</span>
+            Form <span className="text-emerald-600">Pengaduan Warga</span>
           </h1>
           <p className={`text-sm max-w-lg mx-auto ${isDark ? "text-slate-400" : "text-gray-500"}`}>
             Sampaikan pengaduan, permohonan layanan, atau aspirasi Anda secara langsung ke Pemerintah Desa Sukamanah.
@@ -169,7 +169,7 @@ const PengajuanDokumen = () => {
           }`}
         >
           {/* Top Form Banner Header */}
-          <div className="bg-gradient-to-r from-green-600 to-emerald-600 px-6 py-4 text-white flex items-center justify-between">
+          <div className="bg-gradient-to-r from-emerald-600 to-teal-600 px-6 py-4 text-white flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               <FileText className="w-5 h-5" />
               <h2 className="font-bold text-base md:text-lg">Formulir Pengaduan & Layanan</h2>
@@ -208,7 +208,7 @@ const PengajuanDokumen = () => {
                     className={`w-full pl-9 pr-4 py-2.5 text-sm rounded-xl border transition-all ${
                       isDark
                         ? "bg-slate-950 border-slate-800 text-white placeholder-slate-500 focus:ring-2 focus:ring-emerald-500"
-                        : "bg-white border-gray-200 text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-green-500"
+                        : "bg-white border-gray-200 text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-emerald-500"
                     }`}
                   />
                 </div>
@@ -229,7 +229,7 @@ const PengajuanDokumen = () => {
                   className={`w-full px-4 py-2.5 text-sm rounded-xl border transition-all ${
                     isDark
                       ? "bg-slate-950 border-slate-800 text-white placeholder-slate-500 focus:ring-2 focus:ring-emerald-500"
-                      : "bg-white border-gray-200 text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-green-500"
+                      : "bg-white border-gray-200 text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-emerald-500"
                   }`}
                 />
                 {errors.nik && <p className="text-red-500 text-[11px] mt-1">{errors.nik}</p>}
@@ -253,7 +253,7 @@ const PengajuanDokumen = () => {
                     className={`w-full pl-9 pr-4 py-2.5 text-sm rounded-xl border transition-all ${
                       isDark
                         ? "bg-slate-950 border-slate-800 text-white placeholder-slate-500 focus:ring-2 focus:ring-emerald-500"
-                        : "bg-white border-gray-200 text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-green-500"
+                        : "bg-white border-gray-200 text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-emerald-500"
                     }`}
                   />
                 </div>
@@ -275,7 +275,7 @@ const PengajuanDokumen = () => {
                     className={`w-full pl-9 pr-4 py-2.5 text-sm rounded-xl border transition-all ${
                       isDark
                         ? "bg-slate-950 border-slate-800 text-white placeholder-slate-500 focus:ring-2 focus:ring-emerald-500"
-                        : "bg-white border-gray-200 text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-green-500"
+                        : "bg-white border-gray-200 text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-emerald-500"
                     }`}
                   />
                 </div>
@@ -294,7 +294,7 @@ const PengajuanDokumen = () => {
                 className={`w-full px-4 py-2.5 text-sm rounded-xl border transition-all ${
                   isDark
                     ? "bg-slate-950 border-slate-800 text-white focus:ring-2 focus:ring-emerald-500"
-                    : "bg-white border-gray-200 text-gray-900 focus:ring-2 focus:ring-green-500"
+                    : "bg-white border-gray-200 text-gray-900 focus:ring-2 focus:ring-emerald-500"
                 }`}
               >
                 <option value="">-- Pilih Jenis Pengaduan / Layanan --</option>
@@ -321,7 +321,7 @@ const PengajuanDokumen = () => {
                 className={`w-full px-4 py-2.5 text-sm rounded-xl border transition-all resize-none ${
                   isDark
                     ? "bg-slate-950 border-slate-800 text-white placeholder-slate-500 focus:ring-2 focus:ring-emerald-500"
-                    : "bg-white border-gray-200 text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-green-500"
+                    : "bg-white border-gray-200 text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-emerald-500"
                 }`}
               />
               {errors.isiLaporan && <p className="text-red-500 text-[11px] mt-1">{errors.isiLaporan}</p>}
@@ -340,7 +340,7 @@ const PengajuanDokumen = () => {
                 className={`w-full text-xs transition-all file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold cursor-pointer ${
                   isDark
                     ? "text-slate-400 file:bg-slate-800 file:text-emerald-400 hover:file:bg-slate-700"
-                    : "text-gray-500 file:bg-green-50 file:text-green-700 hover:file:bg-green-100"
+                    : "text-gray-500 file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100"
                 }`}
               />
             </div>
@@ -350,7 +350,7 @@ const PengajuanDokumen = () => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full flex items-center justify-center gap-2 py-3 px-6 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white font-bold text-sm rounded-xl transition-all duration-200 shadow-md hover:shadow-lg disabled:opacity-50"
+                className="w-full flex items-center justify-center gap-2 py-3 px-6 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-sm rounded-xl transition-all duration-200 shadow-md hover:shadow-lg disabled:opacity-50"
               >
                 {isSubmitting ? (
                   <>

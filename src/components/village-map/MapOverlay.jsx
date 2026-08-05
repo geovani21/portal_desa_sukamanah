@@ -44,8 +44,8 @@ const MapOverlay = ({ children, onZoomIn, onZoomOut, onResetZoom, zoomLevel, map
         <motion.div
           className={`absolute inset-x-0 h-24 border-b pointer-events-none ${
             isLight
-              ? "bg-gradient-to-b from-transparent via-blue-500/10 to-blue-400/15 border-blue-400/30"
-              : "bg-gradient-to-b from-transparent via-cyan-500/10 to-cyan-400/20 border-cyan-400/40"
+              ? "bg-gradient-to-b from-transparent via-emerald-500/10 to-emerald-400/15 border-emerald-400/30"
+              : "bg-gradient-to-b from-transparent via-emerald-500/10 to-emerald-400/20 border-emerald-400/40"
           }`}
           animate={{
             top: ["-20%", "120%"],
@@ -128,7 +128,7 @@ const MapOverlay = ({ children, onZoomIn, onZoomOut, onResetZoom, zoomLevel, map
           <span className={`absolute -left-0.5 text-[9px] font-bold ${isLight ? "text-slate-600" : "text-cyan-300/80"}`}>W</span>
           
           <motion.svg
-            className={`w-8 h-8 ${isLight ? "text-blue-600" : "text-cyan-400 drop-shadow-[0_0_10px_rgba(6,182,212,0.9)]"}`}
+            className={`w-8 h-8 ${isLight ? "text-emerald-600" : "text-emerald-400 drop-shadow-[0_0_10px_rgba(16,185,129,0.9)]"}`}
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -145,7 +145,7 @@ const MapOverlay = ({ children, onZoomIn, onZoomOut, onResetZoom, zoomLevel, map
       <div className={`absolute top-4 right-4 backdrop-blur-md rounded-xl p-3 shadow-xl w-44 text-[11px] space-y-2 pointer-events-auto transition-all ${
         isLight
           ? "bg-white/90 border border-slate-200 text-slate-800"
-          : "bg-[#080d19]/90 border border-cyan-900/40 text-white"
+          : "bg-[#081c0e]/90 border border-emerald-900/40 text-white"
       }`}>
         <h4 className={`text-[10px] font-bold uppercase tracking-wider border-b pb-1 ${
           isLight ? "text-slate-500 border-slate-200" : "text-gray-300 border-white/10"
@@ -158,7 +158,7 @@ const MapOverlay = ({ children, onZoomIn, onZoomOut, onResetZoom, zoomLevel, map
             <span>Titik Alarm Warga</span>
           </div>
           <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-blue-500" />
+            <span className="w-2.5 h-2.5 rounded-full bg-emerald-700" />
             <span>Aset Desa</span>
           </div>
           <div className="flex items-center gap-2">
@@ -238,9 +238,9 @@ const MapOverlay = ({ children, onZoomIn, onZoomOut, onResetZoom, zoomLevel, map
       <div className={`absolute bottom-4 right-4 backdrop-blur-md rounded-full px-4 py-2 flex items-center gap-2 text-xs font-semibold pointer-events-auto border transition-all ${
         isLight
           ? "bg-white/95 border-slate-300 text-slate-800 shadow-md"
-          : "bg-[#081224]/90 border-cyan-500/30 text-cyan-300 shadow-[0_0_15px_rgba(6,182,212,0.25)]"
+          : "bg-[#081c0e]/90 border-emerald-500/30 text-emerald-300 shadow-[0_0_15px_rgba(16,185,129,0.25)]"
       }`}>
-        <Shield className={`w-4 h-4 animate-pulse ${isLight ? "text-blue-600" : "text-cyan-400"}`} />
+        <Shield className={`w-4 h-4 animate-pulse ${isLight ? "text-emerald-600" : "text-emerald-400"}`} />
         <span>Desa Aman, Warga Nyaman</span>
       </div>
 

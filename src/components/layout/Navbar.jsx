@@ -83,29 +83,30 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
-        isDark
-          ? isScrolled
-            ? "bg-slate-950/95 backdrop-blur-md border-b border-slate-800 shadow-xl text-white"
-            : "bg-slate-950/90 backdrop-blur-sm border-b border-slate-800/80 text-white"
-          : isScrolled
-            ? "bg-white/95 backdrop-blur-md shadow-lg text-slate-800"
-            : "bg-white/90 backdrop-blur-sm text-slate-800"
-      }`}
+      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${isDark
+        ? isScrolled
+          ? "bg-[#032213]/95 backdrop-blur-md border-b border-emerald-950 shadow-xl text-white"
+          : "bg-[#032213]/85 backdrop-blur-sm border-b border-transparent text-white"
+        : isScrolled
+          ? "bg-[#0f4a29]/95 backdrop-blur-md shadow-lg border-b border-emerald-800/50 text-white"
+          : "bg-[#0f4a29]/80 backdrop-blur-sm border-b border-transparent text-white"
+        }`}
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2 group">
-            <div className="w-10 h-10 bg-gradient-to-br from-green-600 to-emerald-500 rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-md group-hover:shadow-lg transition-shadow">
-              SUK
-            </div>
+            <img
+              src="https://cdn.digitaldesa.com/uploads/profil/32.01.26.2007/common/300_bogor.png"
+              alt="Logo Desa Sukamanah"
+              className="w-10 h-10 object-contain group-hover:scale-105 transition-transform"
+            />
             <div className="hidden sm:block">
-              <span className={`text-lg font-bold ${isDark ? "text-white" : "text-gray-800"}`}>
-                Portal Desa <span className="text-green-500">Digital</span>
+              <span className="text-lg font-bold text-white">
+                Desa Wisata <span className="text-emerald-300">Alam</span>
               </span>
-              <span className={`block text-[10px] font-medium -mt-0.5 ${isDark ? "text-slate-400" : "text-gray-500"}`}>
-                Desa Sukamanah
+              <span className="block text-[10px] font-medium -mt-0.5 text-emerald-200/80">
+                Sukamanah, Megamendung
               </span>
             </div>
           </Link>
@@ -125,22 +126,16 @@ const Navbar = () => {
                     onMouseLeave={() => setActiveDropdown(null)}
                   >
                     <button
-                      className={`flex items-center gap-1.5 px-2.5 xl:px-3 py-2 text-xs font-semibold rounded-lg transition-all duration-200 cursor-pointer ${
-                        isDark
-                          ? isSubActive || isOpenDropdown
-                            ? "bg-emerald-950/80 text-emerald-400 font-bold border border-emerald-500/30"
-                            : "text-slate-300 hover:bg-slate-800 hover:text-white"
-                          : isSubActive || isOpenDropdown
-                            ? "bg-green-50 text-green-600 font-bold border border-green-200/50"
-                            : "text-gray-700 hover:bg-green-50 hover:text-green-600"
-                      }`}
+                      className={`flex items-center gap-1.5 px-2.5 xl:px-3 py-2 text-xs font-semibold rounded-lg transition-all duration-200 cursor-pointer ${isSubActive || isOpenDropdown
+                        ? "bg-emerald-800/60 text-emerald-200 font-bold border border-emerald-500/30"
+                        : "text-emerald-100 hover:bg-emerald-800/40 hover:text-white"
+                        }`}
                     >
                       <item.icon className="w-3.5 h-3.5" />
                       <span>{item.name}</span>
                       <ChevronDown
-                        className={`w-3 h-3 transition-transform duration-200 ${
-                          isOpenDropdown ? "rotate-180" : ""
-                        }`}
+                        className={`w-3 h-3 transition-transform duration-200 ${isOpenDropdown ? "rotate-180" : ""
+                          }`}
                       />
                     </button>
 
@@ -151,30 +146,24 @@ const Navbar = () => {
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: 10 }}
                           transition={{ duration: 0.15 }}
-                          className={`absolute top-full left-0 mt-1 w-52 rounded-xl shadow-xl border p-2 z-50 ${
-                            isDark
-                              ? "bg-slate-900 border-slate-800 text-white"
-                              : "bg-white border-slate-100 text-gray-800"
-                          }`}
+                          className={`absolute top-full left-0 mt-1 w-52 rounded-xl shadow-xl border p-2 z-50 ${isDark
+                            ? "bg-slate-900 border-slate-800 text-white"
+                            : "bg-[#0f4a29] border-emerald-800 text-white"
+                            }`}
                         >
                           {item.subItems.map((sub) => (
                             <NavLink
                               key={sub.name}
                               to={sub.path}
                               className={({ isActive }) =>
-                                `flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition-all ${
-                                  isDark
-                                    ? isActive
-                                      ? "bg-emerald-950/80 text-emerald-400 font-bold border border-emerald-500/20"
-                                      : "text-slate-300 hover:bg-slate-800 hover:text-white"
-                                    : isActive
-                                      ? "bg-green-50 text-green-600 font-bold border border-green-200/50"
-                                      : "text-gray-700 hover:bg-green-50 hover:text-green-600"
+                                `flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition-all ${isActive
+                                  ? "bg-emerald-800/80 text-emerald-300 font-bold border border-emerald-500/20"
+                                  : "text-emerald-100 hover:bg-emerald-800/40 hover:text-white"
                                 }`
                               }
                               onClick={() => setActiveDropdown(null)}
                             >
-                              <sub.icon className="w-3.5 h-3.5 text-slate-400" />
+                              <sub.icon className="w-3.5 h-3.5 text-emerald-200/60" />
                               <span>{sub.name}</span>
                             </NavLink>
                           ))}
@@ -190,14 +179,9 @@ const Navbar = () => {
                   key={item.name}
                   to={item.path}
                   className={({ isActive }) =>
-                    `flex items-center gap-1.5 px-2.5 xl:px-3 py-2 text-xs font-semibold rounded-lg transition-all duration-200 ${
-                      isDark
-                        ? isActive
-                          ? "bg-emerald-950/80 text-emerald-400 font-bold border border-emerald-500/30"
-                          : "text-slate-300 hover:bg-slate-800 hover:text-white"
-                        : isActive
-                          ? "bg-green-50 text-green-600 font-bold border border-green-200/50"
-                          : "text-gray-700 hover:bg-green-50 hover:text-green-600"
+                    `flex items-center gap-1.5 px-2.5 xl:px-3 py-2 text-xs font-semibold rounded-lg transition-all duration-200 ${isActive
+                      ? "bg-emerald-800/60 text-emerald-200 font-bold border border-emerald-500/30"
+                      : "text-emerald-100 hover:bg-emerald-800/40 hover:text-white"
                     }`
                   }
                 >
@@ -210,21 +194,20 @@ const Navbar = () => {
             {/* Global Theme Switcher Button (☀️ Cerah / 🌙 Gelap) */}
             <button
               onClick={toggleTheme}
-              className={`p-2 rounded-xl border flex items-center gap-1.5 text-xs font-bold transition-all ml-1 ${
-                isDark
-                  ? "bg-slate-900 hover:bg-slate-800 border-slate-700 text-yellow-400"
-                  : "bg-slate-100 hover:bg-slate-200 border-slate-300 text-slate-800"
-              }`}
+              className={`p-2 rounded-xl border flex items-center gap-1.5 text-xs font-bold transition-all ml-1 ${isDark
+                ? "bg-emerald-950/80 hover:bg-emerald-900 border-emerald-800 text-yellow-400"
+                : "bg-emerald-800/80 hover:bg-emerald-700 border-emerald-600 text-yellow-300"
+                }`}
               title={isDark ? "Ubah ke Mode Cerah" : "Ubah ke Mode Gelap"}
             >
-              {isDark ? <Sun className="w-4 h-4 text-yellow-400" /> : <Moon className="w-4 h-4 text-indigo-600" />}
+              {isDark ? <Sun className="w-4 h-4 text-yellow-400" /> : <Moon className="w-4 h-4 text-yellow-300" />}
               <span className="hidden xl:inline">{isDark ? "Cerah" : "Gelap"}</span>
             </button>
 
             {/* Tombol Login Admin */}
             <Link
               to="/admin/login"
-              className="flex items-center gap-1.5 px-3 py-2 text-xs font-bold rounded-xl bg-slate-900 hover:bg-slate-800 text-white transition-all duration-200 border border-slate-700 shadow-sm ml-1 group"
+              className="flex items-center gap-1.5 px-3 py-2 text-xs font-bold rounded-xl bg-emerald-950 hover:bg-emerald-900 text-white transition-all duration-200 border border-emerald-800 shadow-sm ml-1 group"
             >
               <ShieldCheck className="w-4 h-4 text-emerald-400 group-hover:scale-110 transition-transform" />
               <span>Admin</span>
@@ -236,19 +219,18 @@ const Navbar = () => {
             {/* Mobile Theme Switcher */}
             <button
               onClick={toggleTheme}
-              className={`p-2 rounded-lg border text-xs font-bold transition-all ${
-                isDark
-                  ? "bg-slate-900 border-slate-700 text-yellow-400"
-                  : "bg-slate-100 border-slate-300 text-slate-800"
-              }`}
+              className={`p-2 rounded-lg border text-xs font-bold transition-all ${isDark
+                ? "bg-emerald-950/80 border-emerald-805 border-emerald-800 text-yellow-400"
+                : "bg-emerald-800/80 border-emerald-600 text-yellow-300"
+                }`}
             >
-              {isDark ? <Sun className="w-4 h-4 text-yellow-400" /> : <Moon className="w-4 h-4 text-indigo-600" />}
+              {isDark ? <Sun className="w-4 h-4 text-yellow-400" /> : <Moon className="w-4 h-4 text-yellow-300" />}
             </button>
 
             {/* Mobile Admin Link Shortcut */}
             <Link
               to="/admin/login"
-              className="flex items-center gap-1 px-2.5 py-2 text-xs font-bold rounded-lg bg-slate-900 text-white border border-slate-800"
+              className="flex items-center gap-1 px-2.5 py-2 text-xs font-bold rounded-lg bg-emerald-950 text-white border border-emerald-800"
             >
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
               <span>Admin</span>
@@ -257,9 +239,7 @@ const Navbar = () => {
             {/* Mobile Menu Toggle */}
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className={`p-2 rounded-lg transition-all duration-200 ${
-                isDark ? "text-slate-200 hover:bg-slate-800" : "text-gray-700 hover:bg-green-50"
-              }`}
+              className="p-2 rounded-lg transition-all duration-200 text-white hover:bg-emerald-800/40"
               aria-label="Toggle menu"
             >
               {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -277,7 +257,7 @@ const Navbar = () => {
               variants={mobileMenuVariants}
               className="xl:hidden overflow-hidden"
             >
-              <div className={`border-t py-4 space-y-1 ${isDark ? "border-slate-800" : "border-gray-100"}`}>
+              <div className="border-t py-4 space-y-1 border-emerald-800/30">
                 {menuItems.map((item) => {
                   if (item.isDropdown) {
                     const isSubActive = item.subItems.some((sub) => window.location.pathname === sub.path);
@@ -287,24 +267,18 @@ const Navbar = () => {
                       <div key={item.name} className="space-y-1">
                         <button
                           onClick={() => toggleMobileDropdown(item.name)}
-                          className={`w-full flex items-center justify-between px-4 py-3 text-sm font-medium rounded-lg transition-all duration-200 cursor-pointer ${
-                            isDark
-                              ? isSubActive
-                                ? "bg-emerald-950/40 text-emerald-400 font-bold"
-                                : "text-slate-300 hover:bg-slate-800"
-                              : isSubActive
-                                ? "bg-green-50 text-green-600 font-bold"
-                                : "text-gray-700 hover:bg-green-50"
-                          }`}
+                          className={`w-full flex items-center justify-between px-4 py-3 text-sm font-medium rounded-lg transition-all duration-200 cursor-pointer ${isSubActive
+                            ? "bg-emerald-800/60 text-emerald-200 font-bold"
+                            : "text-emerald-100 hover:bg-emerald-800/40"
+                            }`}
                         >
                           <div className="flex items-center gap-3">
-                            <item.icon className="w-5 h-5 text-slate-400" />
+                            <item.icon className="w-5 h-5 text-emerald-200/60" />
                             <span>{item.name}</span>
                           </div>
                           <ChevronDown
-                            className={`w-4 h-4 transition-transform duration-200 ${
-                              isOpenMobile ? "rotate-180" : ""
-                            }`}
+                            className={`w-4 h-4 transition-transform duration-200 ${isOpenMobile ? "rotate-180" : ""
+                              }`}
                           />
                         </button>
 
@@ -321,19 +295,14 @@ const Navbar = () => {
                                   key={sub.name}
                                   to={sub.path}
                                   className={({ isActive }) =>
-                                    `flex items-center gap-3 px-4 py-2.5 text-sm font-medium rounded-lg transition-all duration-200 ${
-                                      isDark
-                                        ? isActive
-                                          ? "bg-emerald-950/80 text-emerald-400 font-bold"
-                                          : "text-slate-400 hover:bg-slate-800 hover:text-white"
-                                        : isActive
-                                          ? "bg-green-50 text-green-600 font-bold"
-                                          : "text-gray-600 hover:bg-green-50 hover:text-green-600"
+                                    `flex items-center gap-3 px-4 py-2.5 text-sm font-medium rounded-lg transition-all duration-200 ${isActive
+                                      ? "bg-emerald-800/80 text-emerald-300 font-bold"
+                                      : "text-emerald-100/80 hover:bg-emerald-800/40 hover:text-white"
                                     }`
                                   }
                                   onClick={() => setIsOpen(false)}
                                 >
-                                  <sub.icon className="w-4 h-4 text-slate-400" />
+                                  <sub.icon className="w-4 h-4 text-emerald-200/50" />
                                   <span>{sub.name}</span>
                                 </NavLink>
                               ))}
@@ -349,14 +318,9 @@ const Navbar = () => {
                       key={item.name}
                       to={item.path}
                       className={({ isActive }) =>
-                        `flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-lg transition-all duration-200 ${
-                          isDark
-                            ? isActive
-                              ? "bg-emerald-950/80 text-emerald-400 font-bold"
-                              : "text-slate-300 hover:bg-slate-800"
-                            : isActive
-                              ? "bg-green-50 text-green-600 font-bold"
-                              : "text-gray-700 hover:bg-green-50"
+                        `flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-lg transition-all duration-200 ${isActive
+                          ? "bg-emerald-800/60 text-emerald-200 font-bold"
+                          : "text-emerald-100 hover:bg-emerald-800/40"
                         }`
                       }
                       onClick={() => setIsOpen(false)}
@@ -371,17 +335,15 @@ const Navbar = () => {
                 <div className="pt-3 grid grid-cols-2 gap-2">
                   <button
                     onClick={toggleTheme}
-                    className={`flex items-center justify-center gap-2 p-2.5 rounded-xl border text-xs font-bold ${
-                      isDark ? "bg-slate-900 border-slate-700 text-yellow-400" : "bg-slate-100 border-slate-300 text-slate-800"
-                    }`}
+                    className="flex items-center justify-center gap-2 p-2.5 rounded-xl border text-xs font-bold bg-emerald-950/80 border-emerald-800 text-yellow-400"
                   >
-                    {isDark ? <Sun className="w-4 h-4 text-yellow-400" /> : <Moon className="w-4 h-4 text-indigo-600" />}
+                    {isDark ? <Sun className="w-4 h-4 text-yellow-400" /> : <Moon className="w-4 h-4 text-yellow-300" />}
                     <span>{isDark ? "Mode Cerah" : "Mode Gelap"}</span>
                   </button>
 
                   <Link
                     to="/admin/login"
-                    className="flex items-center justify-center gap-2 p-2.5 rounded-xl bg-slate-900 text-white font-bold text-xs border border-slate-700"
+                    className="flex items-center justify-center gap-2 p-2.5 rounded-xl bg-emerald-950 text-white font-bold text-xs border border-emerald-800"
                     onClick={() => setIsOpen(false)}
                   >
                     <ShieldCheck className="w-4 h-4 text-emerald-400" />

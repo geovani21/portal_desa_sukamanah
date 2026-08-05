@@ -21,9 +21,9 @@ const QuickAccess = () => {
       icon: Building2,
       description: "Sejarah, visi misi, dan potensi desa",
       link: "/profil",
-      color: "blue",
-      bgColor: "bg-blue-500/10",
-      iconColor: "text-blue-500",
+      color: "emerald",
+      bgColor: "bg-emerald-500/10",
+      iconColor: "text-emerald-500",
     },
     {
       id: 2,
@@ -31,9 +31,9 @@ const QuickAccess = () => {
       icon: BarChart3,
       description: "Data demografi penduduk desa",
       link: "/statistik",
-      color: "green",
-      bgColor: "bg-green-500/10",
-      iconColor: "text-emerald-500",
+      color: "teal",
+      bgColor: "bg-teal-500/10",
+      iconColor: "text-teal-500",
     },
     {
       id: 3,
@@ -104,12 +104,12 @@ const QuickAccess = () => {
           className="text-center mb-12 md:mb-16"
         >
           <h2 className={`text-2xl md:text-3xl lg:text-4xl font-bold mb-3 ${isDark ? "text-white" : "text-gray-900"}`}>
-            Layanan <span className="text-green-600">Portal Desa</span>
+            Layanan <span className="text-emerald-600">Portal Desa</span>
           </h2>
           <p className={`max-w-2xl mx-auto text-sm md:text-base ${isDark ? "text-slate-400" : "text-gray-600"}`}>
             Akses cepat berbagai layanan dan informasi desa secara digital
           </p>
-          <div className="w-20 h-1 bg-green-600 mx-auto mt-4 rounded-full" />
+          <div className="w-20 h-1 bg-emerald-600 mx-auto mt-4 rounded-full" />
         </motion.div>
 
         {/* Grid Card */}
@@ -131,7 +131,7 @@ const QuickAccess = () => {
                 className={`group relative rounded-2xl shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden border ${
                   isDark
                     ? "bg-slate-900 border-slate-800 hover:border-emerald-500/40 text-white"
-                    : "bg-white border-gray-100 hover:border-green-200 text-gray-900"
+                    : "bg-white border-gray-100 hover:border-emerald-200 text-gray-900"
                 }`}
               >
                 <Link to={item.link} className="block p-6 md:p-8">
@@ -143,7 +143,7 @@ const QuickAccess = () => {
                     </div>
 
                     <h3 className={`text-lg font-bold mb-2 transition-colors duration-300 ${
-                      isDark ? "text-white group-hover:text-emerald-400" : "text-gray-900 group-hover:text-green-600"
+                      isDark ? "text-white group-hover:text-emerald-400" : "text-gray-900 group-hover:text-emerald-600"
                     }`}>
                       {item.title}
                     </h3>

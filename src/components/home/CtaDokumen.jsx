@@ -29,8 +29,8 @@ const CtaDokumen = () => {
       {/* Background dengan overlay gradien */}
       <div className={`absolute inset-0 transition-colors duration-500 ${
         isDark
-          ? "bg-gradient-to-r from-emerald-950 via-slate-950 to-cyan-950"
-          : "bg-gradient-to-r from-green-700 via-green-600 to-green-500"
+          ? "bg-gradient-to-r from-emerald-950 via-slate-950 to-teal-950"
+          : "bg-gradient-to-r from-emerald-700 via-emerald-600 to-teal-600"
       }`}>
         <div className="absolute inset-0 opacity-10">
           <svg
@@ -108,7 +108,7 @@ const CtaDokumen = () => {
             >
               <Link
                 to="/pengajuandokumen"
-                className="group inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-white text-green-700 font-bold rounded-xl hover:bg-gray-50 transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5"
+                className="group inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-white text-emerald-700 font-bold rounded-xl hover:bg-gray-50 transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5"
               >
                 Isi Form Pengaduan
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />

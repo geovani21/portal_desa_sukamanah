@@ -38,7 +38,7 @@ const BeritaTerbaru = () => {
         >
           <div className="text-center sm:text-left">
             <h2 className={`text-2xl md:text-3xl lg:text-4xl font-bold mb-2 ${isDark ? "text-white" : "text-gray-900"}`}>
-              Berita <span className="text-green-600">Terbaru</span>
+              Berita <span className="text-emerald-600">Terbaru</span>
             </h2>
             <p className={`text-sm md:text-base ${isDark ? "text-slate-400" : "text-gray-600"}`}>
               Informasi dan pengumuman terkini dari Desa Sukamanah
@@ -71,7 +71,7 @@ const BeritaTerbaru = () => {
               className={`group rounded-2xl shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden border cursor-pointer ${
                 isDark
                   ? "bg-slate-900 border-slate-800 hover:border-emerald-500/40 text-white"
-                  : "bg-white border-gray-100 hover:border-green-200 text-gray-900"
+                  : "bg-white border-gray-100 hover:border-emerald-200 text-gray-900"
               }`}
             >
               <div className="relative overflow-hidden aspect-[16/9]">
@@ -81,10 +81,10 @@ const BeritaTerbaru = () => {
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   loading="lazy"
                 />
-                <div className="absolute top-3 left-3 bg-green-600 text-white text-xs font-semibold px-3 py-1 rounded-full">
+                <div className="absolute top-3 left-3 bg-emerald-600 text-white text-xs font-semibold px-3 py-1 rounded-full">
                   {item.category}
                 </div>
-                <div className="absolute inset-0 bg-cyan-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 text-cyan-300 font-bold text-xs">
+                <div className="absolute inset-0 bg-emerald-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 text-emerald-300 font-bold text-xs">
                   <BookOpen className="w-4 h-4" />
                   <span>Baca Selengkapnya</span>
                 </div>
@@ -103,7 +103,7 @@ const BeritaTerbaru = () => {
                 </div>
 
                 <h3 className={`text-lg md:text-xl font-bold mb-2 transition-colors duration-300 line-clamp-2 ${
-                  isDark ? "text-white group-hover:text-emerald-400" : "text-gray-900 group-hover:text-green-600"
+                  isDark ? "text-white group-hover:text-emerald-400" : "text-gray-900 group-hover:text-emerald-600"
                 }`}>
                   {item.title}
                 </h3>
@@ -137,7 +137,7 @@ const BeritaTerbaru = () => {
                 exit={{ scale: 0.9, opacity: 0 }}
                 className={`rounded-2xl max-w-2xl w-full overflow-hidden border shadow-2xl max-h-[90vh] flex flex-col ${
                   isDark
-                    ? "bg-[#080e1c] border-cyan-500/40 text-white shadow-[0_0_60px_rgba(6,182,212,0.3)]"
+                    ? "bg-[#081c0e] border-emerald-500/40 text-white shadow-[0_0_60px_rgba(16,185,129,0.3)]"
                     : "bg-white border-slate-200 text-slate-900"
                 }`}
                 onClick={(e) => e.stopPropagation()}
@@ -158,7 +158,7 @@ const BeritaTerbaru = () => {
                   </button>
 
                   <div className="absolute bottom-4 left-5 right-5 text-white">
-                    <span className="bg-green-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-md mb-2 inline-block shadow">
+                    <span className="bg-emerald-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-md mb-2 inline-block shadow">
                       {selectedBerita.category}
                     </span>
                     <h2 className="text-xl sm:text-2xl font-black drop-shadow-md leading-snug">
@@ -181,7 +181,7 @@ const BeritaTerbaru = () => {
                 {/* Body Article Content */}
                 <div className="p-6 overflow-y-auto space-y-4 custom-scrollbar">
                   <div className={`p-3 rounded-xl border text-xs italic ${
-                    isDark ? "bg-slate-950/80 border-slate-800 text-slate-300" : "bg-green-50/80 border-green-200 text-slate-700"
+                    isDark ? "bg-slate-950/80 border-slate-800 text-slate-300" : "bg-emerald-50/80 border-emerald-200 text-slate-700"
                   }`}>
                     "{selectedBerita.summary}"
                   </div>

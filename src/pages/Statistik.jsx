@@ -43,14 +43,15 @@ const Counter = ({ value, suffix = "", duration = 2000 }) => {
 };
 
 // Progress Bar Component
-const ProgressBar = ({ label, value, color = "green", max = 100, icon: Icon, isDark = false, unit = "" }) => {
+const ProgressBar = ({ label, value, color = "emerald", max = 100, icon: Icon, isDark = false, unit = "" }) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-30px" });
   const percent = max > 0 ? Math.round((value / max) * 100) : 0;
 
   const colorMap = {
     green: "bg-emerald-500",
-    blue: "bg-blue-500",
+    blue: "bg-emerald-500",
+    emerald: "bg-emerald-500",
     orange: "bg-orange-500",
     purple: "bg-purple-500",
     red: "bg-red-500",
@@ -219,34 +220,34 @@ const Statistik = () => {
   const pendidikanData = [
     { label: "SD / Sederajat", value: wargaData.filter((w) => w.pendidikan === "SD / Sederajat").length, color: "orange", icon: BookOpen },
     { label: "SMP / Sederajat", value: wargaData.filter((w) => w.pendidikan === "SMP / Sederajat").length, color: "amber", icon: BookOpen },
-    { label: "SMA / Sederajat", value: wargaData.filter((w) => w.pendidikan === "SMA / Sederajat").length, color: "green", icon: BookOpen },
+    { label: "SMA / Sederajat", value: wargaData.filter((w) => w.pendidikan === "SMA / Sederajat").length, color: "emerald", icon: BookOpen },
     { label: "Diploma (D1-D3)", value: wargaData.filter((w) => w.pendidikan === "Diploma (D1-D3)").length, color: "teal", icon: GraduationCap },
-    { label: "Sarjana (S1)", value: wargaData.filter((w) => w.pendidikan === "Sarjana (S1)").length, color: "blue", icon: GraduationCap },
+    { label: "Sarjana (S1)", value: wargaData.filter((w) => w.pendidikan === "Sarjana (S1)").length, color: "emerald", icon: GraduationCap },
     { label: "Pascasarjana (S2/S3)", value: wargaData.filter((w) => w.pendidikan === "Pascasarjana (S2/S3)").length, color: "purple", icon: Award },
   ];
   const totalPendidikan = pendidikanData.reduce((s, i) => s + i.value, 0);
 
   const pekerjaanData = [
-    { label: "Petani / Buruh Tani", value: wargaData.filter((w) => w.pekerjaan === "Petani / Buruh Tani").length, color: "green", icon: Leaf },
+    { label: "Petani / Buruh Tani", value: wargaData.filter((w) => w.pekerjaan === "Petani / Buruh Tani").length, color: "emerald", icon: Leaf },
     { label: "Pedagang & UMKM", value: wargaData.filter((w) => w.pekerjaan === "Pedagang & UMKM").length, color: "orange", icon: Store },
     { label: "Karyawan Swasta", value: wargaData.filter((w) => w.pekerjaan === "Karyawan Swasta").length, color: "cyan", icon: Briefcase },
     { label: "Wiraswasta / Jasa", value: wargaData.filter((w) => w.pekerjaan === "Wiraswasta / Jasa").length, color: "purple", icon: TrendingUp },
-    { label: "PNS / TNI / Polri", value: wargaData.filter((w) => w.pekerjaan === "PNS / TNI / Polri").length, color: "blue", icon: Building2 },
+    { label: "PNS / TNI / Polri", value: wargaData.filter((w) => w.pekerjaan === "PNS / TNI / Polri").length, color: "emerald", icon: Building2 },
     { label: "Pelajar / Mahasiswa", value: wargaData.filter((w) => w.pekerjaan === "Pelajar / Mahasiswa").length, color: "teal", icon: GraduationCap },
     { label: "Ibu Rumah Tangga / Lainnya", value: wargaData.filter((w) => w.pekerjaan === "Ibu Rumah Tangga / Lainnya").length, color: "pink", icon: Heart },
   ];
   const totalPekerja = pekerjaanData.reduce((s, i) => s + i.value, 0);
 
   const statusSosialKesehatan = [
-    { label: "Kepemilikan BPJS Kesehatan (KIS / Mandiri)", value: bpjsKisCount + bpjsMandiriCount, max: totalWargaRecords, color: "green", icon: Shield, unit: " Warga" },
+    { label: "Kepemilikan BPJS Kesehatan (KIS / Mandiri)", value: bpjsKisCount + bpjsMandiriCount, max: totalWargaRecords, color: "emerald", icon: Shield, unit: " Warga" },
     { label: "Penerima Bantuan Sosial (PKH / BPNT)", value: Math.round(totalWargaRecords * 0.24), max: totalWargaRecords, color: "amber", icon: Heart, unit: " Warga" },
     { label: "Akses Air Bersih & Sanitasi Layak", value: Math.round(totalWargaRecords * 0.96), max: totalWargaRecords, color: "cyan", icon: Activity, unit: " Warga" },
-    { label: "Balita Terdata Imunisasi Lengkap", value: Math.round(totalWargaRecords * 0.12), max: Math.round(totalWargaRecords * 0.13), color: "blue", icon: CheckCircle2, unit: " Balita" },
+    { label: "Balita Terdata Imunisasi Lengkap", value: Math.round(totalWargaRecords * 0.12), max: Math.round(totalWargaRecords * 0.13), color: "emerald", icon: CheckCircle2, unit: " Balita" },
   ];
 
   const kelengkapanAdministrasi = [
-    { label: "Kepemilikan e-KTP (Wajib KTP)", value: Math.round(totalWargaRecords * 0.984), max: totalWargaRecords, percent: "98.4%", color: "green" },
-    { label: "Kepemilikan Kartu Keluarga (KK)", value: totalWargaRecords, max: totalWargaRecords, percent: "100%", color: "blue" },
+    { label: "Kepemilikan e-KTP (Wajib KTP)", value: Math.round(totalWargaRecords * 0.984), max: totalWargaRecords, percent: "98.4%", color: "emerald" },
+    { label: "Kepemilikan Kartu Keluarga (KK)", value: totalWargaRecords, max: totalWargaRecords, percent: "100%", color: "emerald" },
     { label: "Kepemilikan Akta Kelahiran", value: Math.round(totalWargaRecords * 0.967), max: totalWargaRecords, percent: "96.7%", color: "purple" },
     { label: "Kepemilikan Kartu Identitas Anak (KIA)", value: Math.round(totalWargaRecords * 0.923), max: totalWargaRecords, percent: "92.3%", color: "teal" },
   ];
@@ -274,13 +275,13 @@ const Statistik = () => {
           </div>
 
           <h1 className={`text-2xl md:text-3xl lg:text-4xl font-bold mb-3 ${isDark ? "text-white" : "text-gray-900"}`}>
-            Statistik <span className="text-green-600">Demografi Desa</span>
+            Statistik <span className="text-emerald-600">Demografi Desa</span>
           </h1>
           <p className={`text-sm md:text-base max-w-2xl mx-auto ${isDark ? "text-slate-400" : "text-gray-600"}`}>
             Grafik pertumbuhan 5 tahun, rasio gender, pendidikan, pekerjaan, status sosial & kelengkapan administrasi Desa Sukamanah.
           </p>
           
-          <div className="w-20 h-1 bg-green-600 mx-auto mt-4 rounded-full" />
+          <div className="w-20 h-1 bg-emerald-600 mx-auto mt-4 rounded-full" />
         </motion.div>
 
         {/* 1. RINGKASAN: TOTAL PENDUDUK, RASIO GENDER & KEPADATAN */}
@@ -293,8 +294,8 @@ const Statistik = () => {
           <div className={`rounded-2xl shadow-md p-5 md:p-6 text-center border transition-all duration-300 ${
             isDark ? "bg-slate-900 border-slate-800 text-white" : "bg-white border-gray-100 text-gray-900"
           }`}>
-            <div className="inline-flex items-center justify-center w-12 h-12 bg-blue-500/10 rounded-xl mb-3">
-              <Users className="w-6 h-6 text-blue-500" />
+            <div className="inline-flex items-center justify-center w-12 h-12 bg-emerald-500/10 rounded-xl mb-3">
+              <Users className="w-6 h-6 text-emerald-500" />
             </div>
             <div className="text-2xl md:text-3xl font-bold">
               <Counter value={demografiData.totalPenduduk} suffix="" />
@@ -350,8 +351,8 @@ const Statistik = () => {
           }`}
         >
           <div className="flex items-center gap-3 mb-6">
-            <div className="p-2 bg-blue-500/10 rounded-lg">
-              <Calendar className="w-5 h-5 text-blue-500" />
+            <div className="p-2 bg-emerald-500/10 rounded-lg">
+              <Calendar className="w-5 h-5 text-emerald-500" />
             </div>
             <div>
               <h3 className="text-lg md:text-xl font-bold">Pertumbuhan Penduduk 5 Tahun Terakhir & Rasio Jenis Kelamin</h3>
@@ -382,7 +383,7 @@ const Statistik = () => {
               </h4>
               <DonutChart
                 data={[
-                  { label: "Pria", value: maleCount, color: "#3b82f6" },
+                  { label: "Pria", value: maleCount, color: "#10b981" },
                   { label: "Perempuan", value: femaleCount, color: "#ec4899" },
                 ]}
                 size={190}

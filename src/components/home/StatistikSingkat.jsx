@@ -18,9 +18,9 @@ const StatistikSingkat = () => {
       label: "Total Penduduk",
       value: 5840,
       icon: Users,
-      color: "blue",
-      bgColor: "bg-blue-500/10",
-      iconColor: "text-blue-500",
+      color: "emerald",
+      bgColor: "bg-emerald-500/10",
+      iconColor: "text-emerald-500",
       suffix: " jiwa",
     },
     {
@@ -121,7 +121,7 @@ const StatistikSingkat = () => {
         >
           <div className="text-center sm:text-left">
             <h2 className={`text-2xl md:text-3xl lg:text-4xl font-bold mb-2 ${isDark ? "text-white" : "text-gray-900"}`}>
-              Statistik <span className="text-green-600">Ringkasan Desa</span>
+              Statistik <span className="text-emerald-600">Ringkasan Desa</span>
             </h2>
             <p className={`text-sm md:text-base ${isDark ? "text-slate-400" : "text-gray-600"}`}>
               Data kependudukan real, 5 CCTV live, dan potensi Desa Sukamanah

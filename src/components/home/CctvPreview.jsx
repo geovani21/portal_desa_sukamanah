@@ -36,7 +36,7 @@ const CctvPreview = () => {
         >
           <div className="text-center sm:text-left">
             <h2 className={`text-2xl md:text-3xl lg:text-4xl font-bold mb-2 ${isDark ? "text-white" : "text-gray-900"}`}>
-              CCTV <span className="text-green-600">Live Desa</span>
+              CCTV <span className="text-emerald-600">Live Desa</span>
             </h2>
             <p className={`text-sm md:text-base ${isDark ? "text-slate-400" : "text-gray-600"}`}>
               Pantau {cctvDataList.length} titik lokasi kamera pemantau keamanan wilayah secara siaran langsung
@@ -69,7 +69,7 @@ const CctvPreview = () => {
                 className={`group rounded-2xl shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden border text-left w-full ${
                   isDark
                     ? "bg-slate-900 border-slate-800 text-white hover:border-emerald-500/40"
-                    : "bg-white border-gray-100 text-gray-900 hover:border-green-200"
+                    : "bg-white border-gray-100 text-gray-900 hover:border-emerald-200"
                 }`}
               >
                 <Link to="/cctv" className="block">
@@ -99,7 +99,7 @@ const CctvPreview = () => {
 
                     <div className="p-3">
                       <h3 className={`text-xs font-bold mb-1 transition-colors duration-300 line-clamp-1 ${
-                        isDark ? "text-white group-hover:text-emerald-400" : "text-gray-900 group-hover:text-green-600"
+                        isDark ? "text-white group-hover:text-emerald-400" : "text-gray-900 group-hover:text-emerald-600"
                       }`}>
                         {item.name}
                       </h3>

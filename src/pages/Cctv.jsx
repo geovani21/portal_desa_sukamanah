@@ -127,7 +127,7 @@ const Cctv = () => {
     <section className={`py-16 md:py-24 min-h-screen transition-all duration-500 ${
       isDark
         ? "bg-[#040812] text-white"
-        : "bg-gradient-to-b from-green-50/60 via-slate-50 to-white text-slate-900"
+        : "bg-gradient-to-b from-emerald-50/40 via-slate-50 to-white text-slate-900"
     }`}>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header - Identical to UMKM */}
@@ -138,7 +138,7 @@ const Cctv = () => {
           className="text-center mb-10"
         >
           <div className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold mb-3 border ${
-            isDark ? "bg-emerald-950/80 border-emerald-500/40 text-emerald-400" : "bg-green-100 border-green-200 text-green-700"
+            isDark ? "bg-emerald-950/80 border-emerald-500/40 text-emerald-400" : "bg-emerald-100 border-emerald-200 text-emerald-700"
           }`}>
             <Video className="w-3.5 h-3.5" />
             <span>Kamera Pemantauan Publik ({cctvDataList.length} Kamera Live)</span>
@@ -147,14 +147,14 @@ const Cctv = () => {
           <h1 className={`text-2xl md:text-3xl lg:text-4xl font-extrabold mb-3 ${
             isDark ? "text-white" : "text-slate-900"
           }`}>
-            Pemantauan <span className="text-green-600">CCTV Live Desa Sukamanah</span>
+            Pemantauan <span className="text-emerald-600">CCTV Live Desa Sukamanah</span>
           </h1>
           <p className={`text-sm md:text-base max-w-2xl mx-auto ${
             isDark ? "text-slate-400" : "text-slate-600"
           }`}>
             Pantau 5 titik kamera pemantau keamanan wilayah di RW 01 s/d RW 05 secara siaran langsung maupun pemutaran arsip rekaman.
           </p>
-          <div className="w-20 h-1 bg-green-600 mx-auto mt-4 rounded-full" />
+          <div className="w-20 h-1 bg-emerald-600 mx-auto mt-4 rounded-full" />
         </motion.div>
 
         {/* Search & Filter Bar */}
@@ -176,7 +176,7 @@ const Cctv = () => {
               className={`w-full pl-10 pr-4 py-2.5 text-sm rounded-xl border transition-all outline-none ${
                 isDark
                   ? "bg-slate-900 border-slate-800 text-white placeholder-slate-500 focus:ring-2 focus:ring-emerald-500"
-                  : "bg-white border-slate-200 text-slate-900 placeholder-slate-400 shadow-sm focus:ring-2 focus:ring-green-500"
+                  : "bg-white border-slate-200 text-slate-900 placeholder-slate-400 shadow-sm focus:ring-2 focus:ring-emerald-500"
               }`}
             />
           </div>
@@ -190,10 +190,10 @@ const Cctv = () => {
                   activeCategory === category
                     ? isDark
                       ? "bg-emerald-500 text-black border-emerald-400 shadow-[0_0_12px_rgba(16,185,129,0.4)]"
-                      : "bg-green-600 text-white border-green-600 shadow-md"
+                      : "bg-emerald-600 text-white border-emerald-600 shadow-md"
                     : isDark
                     ? "bg-slate-900 border-slate-800 text-slate-300 hover:bg-slate-800"
-                    : "bg-white border-slate-200 text-slate-700 hover:bg-green-50 hover:text-green-700"
+                    : "bg-white border-slate-200 text-slate-700 hover:bg-emerald-50/50 hover:text-emerald-700"
                 }`}
               >
                 {category}
@@ -216,7 +216,7 @@ const Cctv = () => {
                   className={`group rounded-2xl overflow-hidden border transition-all duration-300 relative cursor-pointer flex flex-col ${
                     isDark
                       ? "bg-[#091122] border-cyan-900/50 hover:border-cyan-400 text-white shadow-xl"
-                      : "bg-white border-slate-200/90 hover:border-green-500 text-slate-900 shadow-md hover:shadow-xl"
+                      : "bg-white border-slate-200/90 hover:border-emerald-500 text-slate-900 shadow-md hover:shadow-xl"
                   }`}
                 >
                   <div className="relative aspect-[16/9] bg-black overflow-hidden">
@@ -255,7 +255,7 @@ const Cctv = () => {
                   }`}>
                     <div>
                       <h3 className={`text-sm font-extrabold transition-colors ${
-                        isDark ? "text-white group-hover:text-cyan-300" : "text-slate-900 group-hover:text-green-600"
+                        isDark ? "text-white group-hover:text-cyan-300" : "text-slate-900 group-hover:text-emerald-600"
                       }`}>
                         {item.name}
                       </h3>
@@ -269,7 +269,7 @@ const Cctv = () => {
                     <span className={`text-[10px] font-mono font-bold px-2.5 py-1 rounded-lg border ${
                       isDark
                         ? "text-cyan-400 bg-cyan-950/60 border-cyan-900/60"
-                        : "text-green-700 bg-green-50 border-green-200"
+                        : "text-emerald-700 bg-emerald-50 border-emerald-200"
                     }`}>
                       {item.rw}
                     </span>

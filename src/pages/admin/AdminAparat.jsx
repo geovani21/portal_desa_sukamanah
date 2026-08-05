@@ -19,6 +19,7 @@ const AdminAparat = () => {
     jabatan: "",
     telepon: "",
     status: "Aktif",
+    foto: "",
   });
 
   const handleOpenAdd = () => {
@@ -29,13 +30,17 @@ const AdminAparat = () => {
       jabatan: "",
       telepon: "",
       status: "Aktif",
+      foto: "",
     });
     setShowModal(true);
   };
 
   const handleOpenEdit = (item) => {
     setEditingItem(item);
-    setFormData({ ...item });
+    setFormData({
+      foto: "",
+      ...item,
+    });
     setShowModal(true);
   };
 
@@ -86,7 +91,7 @@ const AdminAparat = () => {
         </div>
         <button
           onClick={handleOpenAdd}
-          className="flex items-center gap-2 px-4 py-2.5 bg-green-600 hover:bg-green-500 text-white font-bold text-xs rounded-xl shadow-lg shadow-green-600/30 transition-all cursor-pointer"
+          className="flex items-center gap-2 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-xl shadow-lg shadow-emerald-600/30 transition-all cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           <span>Tambah Aparat Baru</span>
@@ -101,7 +106,7 @@ const AdminAparat = () => {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Cari berdasarkan nama, jabatan, atau nomor telepon..."
-          className="w-full bg-slate-900 border border-slate-800 rounded-xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-green-500"
+          className="w-full bg-slate-900 border border-slate-800 rounded-xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"
         />
       </div>
 
@@ -123,9 +128,9 @@ const AdminAparat = () => {
               {filteredAparat
                 .sort((a, b) => a.ranking - b.ranking)
                 .map((a) => (
-                  <tr key={a.id} className="hover:bg-slate-800/40 transition-colors">
+                   <tr key={a.id} className="hover:bg-slate-800/40 transition-colors">
                     <td className="p-3.5 font-bold">
-                      <span className="w-6 h-6 rounded-full bg-slate-800 border border-slate-700 inline-flex items-center justify-center text-[10px] text-green-400 font-mono">
+                      <span className="w-6 h-6 rounded-full bg-slate-800 border border-slate-700 inline-flex items-center justify-center text-[10px] text-emerald-400 font-mono">
                         #{a.ranking}
                       </span>
                     </td>
@@ -143,7 +148,7 @@ const AdminAparat = () => {
                     <td className="p-3.5 text-right space-x-1">
                       <button
                         onClick={() => handleOpenEdit(a)}
-                        className="p-1.5 bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 rounded-lg border border-blue-500/30"
+                        className="p-1.5 bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20 rounded-lg border border-emerald-500/30"
                         title="Edit Pejabat"
                       >
                         <Edit className="w-3.5 h-3.5" />
@@ -225,6 +230,17 @@ const AdminAparat = () => {
                 />
               </div>
 
+              <div>
+                <label className="block text-slate-400 mb-1">URL Foto Pejabat</label>
+                <input
+                  type="text"
+                  value={formData.foto}
+                  onChange={(e) => setFormData({ ...formData, foto: e.target.value })}
+                  placeholder="Contoh: https://example.com/foto.jpg"
+                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white"
+                />
+              </div>
+
               </div>
               <div className="pt-2 flex justify-end gap-2 shrink-0 border-t border-slate-800/80 pt-3">
                 <button
@@ -236,7 +252,7 @@ const AdminAparat = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-green-600 text-white font-bold rounded-xl flex items-center gap-1.5"
+                  className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl flex items-center gap-1.5 cursor-pointer shadow-lg shadow-emerald-600/20"
                 >
                   <Check className="w-4 h-4" />
                   <span>Simpan</span>
