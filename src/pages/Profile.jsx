@@ -9,7 +9,7 @@ const Profile = () => {
       <SejarahDesa />
       <VisiMisi />
       <PotensiDesa />
-      <PetaInteraktif />
+      {/* <PetaInteraktif /> */}
     </>
   );
 };
