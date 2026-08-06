@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Shield, Plus, Minus, RotateCcw } from "lucide-react";
+import desaMapImage from "../../assets/desa-sukamanah.jpg";
 
 const MapOverlay = ({ children, onZoomIn, onZoomOut, onResetZoom, zoomLevel, mapTheme }) => {
   const isLight = mapTheme === "light";
@@ -14,7 +15,7 @@ const MapOverlay = ({ children, onZoomIn, onZoomOut, onResetZoom, zoomLevel, map
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat transition-transform duration-500 ease-out"
         style={{
-          backgroundImage: `url('/desa-sukamanah.jpg')`,
+          backgroundImage: `url(${desaMapImage})`,
           transform: `scale(${zoomLevel || 1})`,
           transformOrigin: "center center",
         }}

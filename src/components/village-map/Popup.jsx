@@ -1,5 +1,6 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
+import desaMapImage from "../../assets/desa-sukamanah.jpg";
 import {
   X,
   MapPin,
@@ -203,7 +204,7 @@ const PopupMap = ({ data, type = "fasilitas", onClose, alarmStatuses = {}, onTog
                 {/* Simulated CCTV Screen Viewport */}
                 <div className="relative w-full h-52 rounded-xl overflow-hidden border border-cyan-500/40 bg-black shadow-inner flex items-center justify-center">
                   <img
-                    src="/desa-sukamanah.jpg"
+                    src={desaMapImage}
                     alt="CCTV Stream Preview"
                     className={`w-full h-full object-cover filter contrast-125 saturate-150 ${
                       cctvMode === "replay" ? "sepia-[0.3]" : ""

@@ -110,19 +110,19 @@ export const initialLaporanData = [
 // 3. Aparat Pemerintahan Data (14 Aparat Desa Lengkap dari Struktur Resmi)
 export const initialAparatData = [
   { id: "APR-01", ranking: 1, nama: "Hj. Irmayani, S.H.", jabatan: "Kepala Desa", telepon: "0812-3456-7890", status: "Aktif", foto: "https://cdn.digitaldesa.com/uploads/profil/32.01.26.2007/staff/3dd608cda6e6695788c30419ea37aa55.jpg" },
-  { id: "APR-02", ranking: 2, nama: "Ade Rohmanudden", jabatan: "Sekretaris Desa", telepon: "0813-4567-8901", status: "Aktif", foto: "/aparat_ade.png" },
-  { id: "APR-03", ranking: 3, nama: "Muhamad Daerobi", jabatan: "Kasi Pemerintahan", telepon: "0814-5678-9012", status: "Aktif", foto: "/aparat_daerobi.png" },
-  { id: "APR-04", ranking: 4, nama: "Ikawati", jabatan: "Kasi Kesejahteraan", telepon: "0815-6789-0123", status: "Aktif", foto: "/aparat_ikawati.png" },
-  { id: "APR-05", ranking: 5, nama: "Zenal Mutaqin, S.Pd", jabatan: "Kasi Pelayanan", telepon: "0816-7890-1234", status: "Aktif", foto: "/aparat_zenal.png" },
-  { id: "APR-06", ranking: 6, nama: "Siti Ulfa Lestari, S.M.", jabatan: "Kaur Keuangan", telepon: "0817-8901-2345", status: "Aktif", foto: "/aparat_ulfa.png" },
-  { id: "APR-07", ranking: 7, nama: "Supriatna", jabatan: "Kaur Umum & TU", telepon: "0819-0123-4567", status: "Aktif", foto: "/aparat_supriatna.png" },
-  { id: "APR-08", ranking: 8, nama: "Ikbal Bahtiar", jabatan: "Kaur Perencanaan", telepon: "0818-9012-3456", status: "Aktif", foto: "/aparat_ikbal.png" },
-  { id: "APR-09", ranking: 9, nama: "Jaji", jabatan: "Kasatgas Linmas", telepon: "0825-5678-9012", status: "Aktif", foto: "/aparat_jaji.png" },
-  { id: "APR-10", ranking: 10, nama: "Hasan", jabatan: "Ulu-Ulu", telepon: "0826-7890-1234", status: "Aktif", foto: "/aparat_hasan.png" },
-  { id: "APR-11", ranking: 11, nama: "M. Wahyunadin & H. Hupni", jabatan: "P2N", telepon: "0827-8901-2345", status: "Aktif", foto: "/aparat_wahyunadin.png" },
-  { id: "APR-12", ranking: 12, nama: "Udin Saepudin", jabatan: "Kepala Dusun I", telepon: "0821-1234-5678", status: "Aktif", foto: "/aparat_daerobi.png" },
-  { id: "APR-13", ranking: 13, nama: "Ujang Sapei", jabatan: "Kepala Dusun II", telepon: "0822-2345-6789", status: "Aktif", foto: "/aparat_zenal.png" },
-  { id: "APR-14", ranking: 14, nama: "Prastyawan", jabatan: "Kepala Dusun III", telepon: "0823-3456-7890", status: "Aktif", foto: "/aparat_ade.png" },
+  { id: "APR-02", ranking: 2, nama: "Ade Rohmanudden", jabatan: "Sekretaris Desa", telepon: "0813-4567-8901", status: "Aktif", foto: "/aparat_ade.jpg" },
+  { id: "APR-03", ranking: 3, nama: "Muhamad Daerobi", jabatan: "Kasi Pemerintahan", telepon: "0814-5678-9012", status: "Aktif", foto: "/aparat_daerobi.jpg" },
+  { id: "APR-04", ranking: 4, nama: "Ikawati", jabatan: "Kasi Kesejahteraan", telepon: "0815-6789-0123", status: "Aktif", foto: "/aparat_ikawati.jpg" },
+  { id: "APR-05", ranking: 5, nama: "Zenal Mutaqin, S.Pd", jabatan: "Kasi Pelayanan", telepon: "0816-7890-1234", status: "Aktif", foto: "/aparat_zenal.jpg" },
+  { id: "APR-06", ranking: 6, nama: "Siti Ulfa Lestari, S.M.", jabatan: "Kaur Keuangan", telepon: "0817-8901-2345", status: "Aktif", foto: "/aparat_ulfa.jpg" },
+  { id: "APR-07", ranking: 7, nama: "Supriatna", jabatan: "Kaur Umum & TU", telepon: "0819-0123-4567", status: "Aktif", foto: "/aparat_supriatna.jpg" },
+  { id: "APR-08", ranking: 8, nama: "Ikbal Bahtiar", jabatan: "Kaur Perencanaan", telepon: "0818-9012-3456", status: "Aktif", foto: "/aparat_ikbal.jpg" },
+  { id: "APR-09", ranking: 9, nama: "Jaji", jabatan: "Kasatgas Linmas", telepon: "0825-5678-9012", status: "Aktif", foto: "/aparat_jaji.jpg" },
+  { id: "APR-10", ranking: 10, nama: "Hasan", jabatan: "Ulu-Ulu", telepon: "0826-7890-1234", status: "Aktif", foto: "/aparat_hasan.jpg" },
+  { id: "APR-11", ranking: 11, nama: "M. Wahyunadin & H. Hupni", jabatan: "P2N", telepon: "0827-8901-2345", status: "Aktif", foto: "/aparat_wahyunadin.jpg" },
+  { id: "APR-12", ranking: 12, nama: "Udin Saepudin", jabatan: "Kepala Dusun I", telepon: "0821-1234-5678", status: "Aktif", foto: "/aparat_daerobi.jpg" },
+  { id: "APR-13", ranking: 13, nama: "Ujang Sapei", jabatan: "Kepala Dusun II", telepon: "0822-2345-6789", status: "Aktif", foto: "/aparat_zenal.jpg" },
+  { id: "APR-14", ranking: 14, nama: "Prastyawan", jabatan: "Kepala Dusun III", telepon: "0823-3456-7890", status: "Aktif", foto: "/aparat_ade.jpg" },
 ];
 
 // 4. UMKM Data (Derived 100% directly from umkmDataList)
@@ -176,10 +176,10 @@ export const getInitialAparatData = () => {
   if (storedAparat) {
     try {
       const parsed = JSON.parse(storedAparat);
-      // Auto-update jika nama aparat kedua tidak sama dengan "Ade Rohmanudden" atau ada foto aparat yang masih menggunakan Unsplash
+      // Auto-update jika nama aparat kedua tidak sama dengan "Ade Rohmanudden" atau ada foto yang menggunakan unsplash/PNG
       if (
         (parsed[1] && parsed[1].nama !== "Ade Rohmanudden") ||
-        parsed.some(aparat => aparat.foto.includes("unsplash.com"))
+        parsed.some(aparat => aparat.foto.includes("unsplash.com") || aparat.foto.endsWith(".png"))
       ) {
         localStorage.setItem("sukamanah_aparat", JSON.stringify(initialAparatData));
         return initialAparatData;

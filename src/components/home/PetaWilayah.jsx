@@ -1,10 +1,11 @@
 import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Map, Compass, Info, ShieldAlert, Plus, Minus, RotateCcw, X, MapPin } from "lucide-react";
+import { Map, Compass, Info, ShieldAlert, Plus, Minus, RotateCcw, X, MapPin, Building2 } from "lucide-react";
 import { useTheme } from "../../context/ThemeContext";
 import { mapMarkers, rwPolygons, alarmPoints } from "../../data/villageMapData";
 import PolygonLayer from "../village-map/PolygonLayer";
 import MapMarker from "../village-map/MapMarker";
+import desaMapImage from "../../assets/desa-sukamanah.jpg";
 
 const PetaWilayah = () => {
   const { isDark } = useTheme();
@@ -81,7 +82,7 @@ const PetaWilayah = () => {
             >
               {/* Map background image */}
               <img
-                src="/desa-sukamanah.jpg"
+                src={desaMapImage}
                 alt="Peta Wisata Desa Sukamanah"
                 className="absolute inset-0 w-full h-full object-cover select-none pointer-events-none"
               />
@@ -212,7 +213,7 @@ const PetaWilayah = () => {
                 {selectedMarker ? (
                   <div className={`p-4 rounded-xl border ${isDark ? "bg-slate-950 border-slate-850" : "bg-white border-slate-200"}`}>
                     <div className="flex items-center gap-1.5 border-b pb-2 mb-3 border-emerald-500/10">
-                      <Building className="w-4 h-4 text-emerald-500" />
+                      <Building2 className="w-4 h-4 text-emerald-500" />
                       <h4 className="font-black text-xs uppercase tracking-wider text-emerald-500">Detail Aset Terpilih</h4>
                     </div>
                     <p className="font-bold text-sm mt-1">{selectedMarker.name}</p>

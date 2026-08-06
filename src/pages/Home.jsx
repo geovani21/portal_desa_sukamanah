@@ -18,14 +18,14 @@ const Home = () => {
       <Hero />
       <Sambutan />
       <QuickAccess />
-      <DestinasiKategori />
-      <BookingTiket />
       <PotensiDesa />
       <StatistikSingkat />
       <BeritaTerbaru />
       <UmkmUnggulan />
       <CctvPreview />
       <PetaWilayah />
+      <DestinasiKategori />
+      <BookingTiket />
       <TestimoniPengunjung />
       <CtaDokumen />
     </>
