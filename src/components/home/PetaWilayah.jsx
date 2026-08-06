@@ -88,8 +88,8 @@ const PetaWilayah = () => {
               />
               
               {/* Dark/Light overlay tint */}
-              <div className={`w-full aspect-[4/3] rounded-2xl overflow-hidden relative shadow-lg ${
-                isDark ? "bg-black" : "bg-emerald-900/10"
+              <div className={`absolute inset-0 pointer-events-none transition-opacity duration-300 ${
+                isDark ? "bg-black/40" : "bg-emerald-900/5"
               }`} />
 
               {/* SVG Canvas overlay matching 400x400 coordinate space of interactive map */}
