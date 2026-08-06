@@ -1,75 +1,79 @@
 export const beritaDataList = [
   {
     id: 1,
-    title: "Jalur Trekking Baru Puncak Megamendung Resmi Dibuka Bagi Wisatawan",
+    title: "Muda dan Kreatif! Pelatihan Content Creator 20 Hari Resmi Dibuka di Desa Sukamanah.",
     summary:
-      "Pemerintah Desa Sukamanah bersama kelompok sadar wisata (Pokdarwis) meresmikan rute pendakian dan trekking ramah keluarga di Puncak Megamendung.",
-    content: `Kabar gembira bagi para pencinta petualangan dan keluarga! Jalur trekking baru menuju Puncak Megamendung kini resmi dibuka untuk umum. Pembangunan rute ini difokuskan pada keamanan wisatawan dengan menambahkan anak tangga kayu alami, pegangan tambang di area curam, serta penunjuk arah yang sangat jelas.
+      "Dinas Tenaga Kerja Kabupaten Bogor berkolaborasi dengan program aspirasi DPRD resmi membuka Pelatihan Content Creator 20 Hari bagi generasi muda di Desa Sukamanah.",
+    content: `Pemerintah Kabupaten Bogor melalui Dinas Tenaga Kerja (Disnaker) Kabupaten Bogor berkolaborasi dengan program aspirasi Anggota DPRD Kabupaten Bogor, Hj. Ismail, S.IP., M.Si., resmi membuka Pelatihan Content Creator yang bertempat di Desa Sukamanah, Kecamatan Megamendung.
 
-Ketua Pokdarwis Desa Wisata Sukamanah menjelaskan bahwa rute ini dirancang agar dapat dilalui oleh anak-anak berusia di atas 7 tahun dan lansia sehat. Di sepanjang rute pendakian, disediakan 3 pos peristirahatan (shelter) teduh dengan panorama langsung menghadap hamparan kebun krisan dan perbukitan hijau Megamendung.
+Kegiatan yang dirancang untuk membekali generasi muda dengan keterampilan digital ini diikuti oleh 20 pemuda-pemudi pilihan se-Kecamatan Megamendung. Selama 20 hari ke depan, para peserta akan mendapatkan bimbingan intensif mengenai pembuatan konten kreatif, strategi media sosial, hingga pemanfaatan teknologi digital untuk peluang ekonomi.
 
-Bagi pengunjung yang ingin merasakan sensasi berkemah di area puncak, pihak pengelola juga meluncurkan paket sewa tenda lengkap dengan peralatan masak.`,
+Program ini diharapkan mampu melahirkan kreator konten lokal yang kompeten, kreatif, dan mampu mempromosikan potensi daerah serta siap bersaing di era digital.`,
     image:
       "https://cdn.digitaldesa.com/uploads/profil/32.01.26.2007/berita/ba1437b1746afb804be98020d112f52f.jpeg",
     date: "28 Juli 2026",
-    author: "Admin Wisata",
-    category: "Pegunungan",
-    slug: "jalur-trekking-baru-megamendung",
-    views: 120,
+    author: "Administrator",
+    category: "Pelatihan",
+    slug: "pelatihan-content-creator-desa-sukamanah",
+    views: 22,
   },
   {
     id: 2,
-    title: "Festival Danau Situ Sukamanah Hadirkan Lomba Dayung Tradisional dan Pameran Bunga",
+    title: "Desa Sukamanah Gelar Musyawarah Pembentukan Panitia Pemilihan BPD Periode 2026-2034",
     summary:
-      "Menyambut liburan pertengahan tahun, Situ Sukamanah menggelar festival tahunan yang memadukan keindahan danau, sport tourism, dan budaya lokal.",
-    content: `Desa Wisata Sukamanah sukses menggelar Festival Danau Situ Sukamanah. Acara tahunan ini menarik ribuan pengunjung lokal maupun mancanegara yang memadati area tepi danau sejak pagi hari.
+      "Pemerintah Desa Sukamanah menggelar Musyawarah Pembentukan Panitia Pemilihan Anggota BPD Periode 2026-2034 pada Jumat (11/07/2026).",
+    content: `Pemerintah Desa Sukamanah menggelar Musyawarah dalam rangka Pembentukan Panitia Pemilihan Anggota Badan Permusyawaratan Desa (BPD) di Aula Kantor Desa Sukamanah pada Jumat (11/07/2026).
 
-Agenda utama festival kali ini adalah Lomba Dayung Perahu Tradisional antardesa serta pameran budidaya Bunga Krisan ekspor yang menjadi komoditas kebanggaan BUMDes Sukamanah. Selain itu, panggung seni budaya menampilkan tari Jaipong tradisional dan musik angklung interaktif.
+Kegiatan ini dihadiri langsung oleh perangkat desa, unsur Lembaga Kemasyarakatan Desa (LKD), tokoh masyarakat, serta perwakilan dari setiap wilayah rukun warga (RW).
 
-Kepala Desa Sukamanah mengapresiasi tinggi kerja keras panitia. "Festival ini membuktikan bahwa integrasi antara keindahan alam danau dan keunikan budaya lokal mampu meningkatkan daya tarik ekowisata kita secara signifikan."`,
+Musyawarah berjalan dengan tertib dan berhasil menyepakati serta menetapkan susunan keanggotaan panitia pemilihan BPD yang baru.
+
+Melalui pembentukan panitia ini, Kepala Desa Sukamanah mengucapkan selamat kepada seluruh anggota Panitia BPD yang telah resmi dilantik. "Tugas yang diemban ini merupakan amanah dan kepercayaan yang sangat besar dari masyarakat. Panitia memiliki peran sentral sebagai motor penggerak dalam menyukseskan proses pembentukan BPD yang demokratis, transparan, dan akuntabel sesuai dengan regulasi yang berlaku." ujar Kepala Desa Sukamanah.`,
     image:
       "https://cdn.digitaldesa.com/uploads/profil/32.01.26.2007/berita/72dd3df3a8bad31bef1b29ea32aa14f9.jpeg",
     date: "13 Juli 2026",
-    author: "Pokdarwis",
-    category: "Festival",
-    slug: "festival-danau-situ-sukamanah",
-    views: 245,
+    author: "Administrator",
+    category: "Pemerintahan",
+    slug: "musyawarah-pembentukan-panitia-bpd",
+    views: 16,
   },
   {
     id: 3,
-    title: "Kualitas Keasrian Curug Cilember Terjaga, Raih Penghargaan Ekowisata Terbaik",
+    title: "Kelompok Tani Desa Sukamanah Megamendung Terima Bantuan Alat Kultivator Pertanian",
     summary:
-      "Curug Cilember meraih penghargaan bergengsi tingkat regional atas komitmen pelestarian keanekaragaman hayati dan pengelolaan sampah terpadu.",
-    content: `Destinasi unggulan Curug Cilember di Desa Sukamanah kembali mengukir prestasi dengan menyabet penghargaan Ekowisata Berkelanjutan Terbaik tingkat Provinsi. Penghargaan ini diberikan atas keberhasilan pengelola dalam menerapkan sistem zero waste di area wisata air terjun.
+      "Pemerintah Desa Sukamanah menyerahkan bantuan alat mesin pertanian berupa kultivator kepada kelompok tani (poktan) Desa Sukamanah guna mendongkrak produktivitas pertanian.",
+    content: `Pemerintah Desa Sukamanah, Kecamatan Megamendung, Kabupaten Bogor, menyerahkan bantuan alat mesin pertanian berupa kultivator kepada kelompok tani (poktan) Desa Sukamanah, pada Senin, 8 Juni 2026. Bantuan ini merupakan wujud nyata kepedulian pemerintah dalam menggenjot produktivitas sektor pertanian desa.
 
-Pengelola wisata menerapkan aturan ketat larangan membawa kemasan plastik sekali pakai ke area air terjun tingkat 7. Sebagai gantinya, disediakan kantong kain ramah lingkungan. Penataan taman kupu-kupu konservasi di dekat gerbang masuk juga dinilai sangat berkontribusi pada edukasi lingkungan.
+Alat mesin pertanian modern tersebut bersumber dari program bantuan Pemerintah Kabupaten (Pemkab) Bogor serta jalur aspirasi anggota Dewan, H. Ismail, S.IP., M.Si. Penyerahan dilakukan langsung oleh pihak Pemdes Sukamanah kepada perwakilan pengurus kelompok tani di kantor desa.
 
-Penghargaan ini memotivasi pengelola untuk terus berinovasi menjaga keasrian curug demi warisan generasi mendatang.`,
+Kepala Desa Sukamanah menyampaikan rasa terima kasih yang mendalam atas realisasi bantuan ini. Menurutnya, kehadiran kultivator akan sangat membantu mempermudah sekaligus mempercepat proses pengolahan lahan pertanian warga.
+
+Ia juga berpesan kepada kelompok tani penerima agar merawat alat tersebut dengan baik, sehingga masa pakainya panjang dan bisa memberikan manfaat yang merata bagi seluruh anggota kelompok.
+
+Dengan adanya sinergi antara Pemkab Bogor, dukungan legislatif dari H. Ismail, serta Pemdes Sukamanah, diharapkan sektor pertanian di Kecamatan Megamendung—khususnya Desa Sukamanah—dapat semakin maju, mandiri, dan mampu memperkuat ketahanan pangan daerah.`,
     image:
       "https://cdn.digitaldesa.com/uploads/profil/32.01.26.2007/berita/cd5e99a70168b5ed1feb2843a6eb8fcd.jpeg",
     date: "26 Juni 2026",
-    author: "Admin Wisata",
-    category: "Air Terjun",
-    slug: "penghargaan-ekowisata-curug-cilember",
-    views: 310,
+    author: "Administrator",
+    category: "Pertanian",
+    slug: "bantuan-alat-kultivator-kelompok-tani",
+    views: 6,
   },
   {
     id: 4,
-    title: "Pelatihan Pemandu Ekowisata Guna Tingkatkan Layanan dan Keselamatan Pengunjung",
+    title: "Halal bihalal Idul Fitri 1447 H Pemerintah Desa Sukamanah Kecamatan Megamendung Kabupaten Bogor \"Merajut Kebersamaan, Menguatkan Silaturahmi\"",
     summary:
-      "Pokdarwis Sukamanah menggelar sertifikasi pemandu wisata trekking hutan dan pemandu arung jeram bersama Basarnas.",
-    content: `Guna meningkatkan standar pelayanan dan keselamatan di destinasi alam perbukitan dan perairan, Pokdarwis Desa Sukamanah mengadakan pelatihan intensif bagi 25 pemuda pemandu lokal.
+      "Pemerintah Desa Sukamanah menyelenggarakan Halal Bihalal Idul Fitri 1447 Hijriah di Aula Kantor Desa sebagai momentum mempererat tali silaturahmi.",
+    content: `SUKAMANAH, MEGAMENDUNG – Semangat kebersamaan menyelimuti Desa Sukamanah, Kecamatan Megamendung, Kabupaten Bogor, saat Pemerintah Desa menyelenggarakan acara Halal Bihalal 1447 Hijriah. Kegiatan yang dilaksanakan pada Rabu, 1 April 2026 ini menjadi momentum penting untuk mempererat tali silaturahmi antara jajaran perangkat desa, unsur Kecamatan, unsur kelembagaan, tokoh agama, tokoh masyarakat, dan warga sekitar.
 
-Materi pelatihan meliputi teknik dasar pertolongan pertama pada kecelakaan (PPPK), pengenalan jalur navigasi hutan darurat, serta cara penyampaian edukasi sejarah dan hayati lokal kepada para wisatawan. Pelatihan ini melibatkan instruktur berpengalaman dari Basarnas dan Himpunan Pramuwisata Indonesia (HPI).
-
-Dengan adanya pemandu bersertifikat, diharapkan kenyamanan dan keamanan pelancong saat menjelajahi alam Sukamanah semakin terjamin.`,
+Bertempat di Aula Kantor Desa Sukamanah, acara berlangsung dengan khidmat dan penuh rasa kekeluargaan. Kegiatan ini juga dijadikan sarana untuk memperkuat ukhuwah persaudaraan demi kemajuan desa.`,
     image:
       "https://cdn.digitaldesa.com/uploads/profil/32.01.26.2007/berita/dbec5d52e311e2b10cf3ed0e5a97639b.jpeg",
     date: "6 April 2026",
-    author: "Pokdarwis",
-    category: "Edukasi",
-    slug: "pelatihan-pemandu-wisata-alam",
-    views: 95,
+    author: "Administrator",
+    category: "Keagamaan",
+    slug: "halal-bihalal-idul-fitri-1447h",
+    views: 29,
   },
 ];
 
@@ -88,7 +92,9 @@ export const getInitialBeritaData = () => {
             item.image !== defaultItem.image ||
             item.title !== defaultItem.title ||
             item.content !== defaultItem.content ||
-            item.summary !== defaultItem.summary
+            item.summary !== defaultItem.summary ||
+            item.date !== defaultItem.date ||
+            item.category !== defaultItem.category
           ) {
             updated = true;
             return { ...item, ...defaultItem };

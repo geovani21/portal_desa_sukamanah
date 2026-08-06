@@ -269,6 +269,7 @@ const VillageMap = () => {
           {/* Emergency Alarm Points Layer with Dynamic Activated / Deactivated Status */}
           {layers.alarm &&
             alarmPoints.map((alarm) => {
+              if (!alarm || alarm.x === undefined || alarm.y === undefined || isNaN(alarm.x) || isNaN(alarm.y)) return null;
               const isAlarmActive = (alarmStatuses[alarm.id] || "AKTIF") === "AKTIF";
 
               return (

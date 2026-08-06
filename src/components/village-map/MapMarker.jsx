@@ -38,6 +38,10 @@ const renderIcon = (iconName, assetType) => {
 const MapMarker = ({ marker, onHover, onClick }) => {
   const radius = 6.5;
 
+  if (!marker || marker.x === undefined || marker.y === undefined || isNaN(marker.x) || isNaN(marker.y)) {
+    return null;
+  }
+
   return (
     <g
       onMouseEnter={(e) => onHover(marker, e)}
