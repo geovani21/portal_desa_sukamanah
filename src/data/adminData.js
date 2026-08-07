@@ -109,7 +109,7 @@ export const initialLaporanData = [
 
 // 3. Aparat Pemerintahan Data (14 Aparat Desa Lengkap dari Struktur Resmi)
 export const initialAparatData = [
-  { id: "APR-01", ranking: 1, nama: "Hj. Irmayani, S.H.", jabatan: "Kepala Desa", telepon: "0812-3456-7890", status: "Aktif", foto: "https://cdn.digitaldesa.com/uploads/profil/32.01.26.2007/staff/3dd608cda6e6695788c30419ea37aa55.jpg" },
+  { id: "APR-01", ranking: 1, nama: "Hj. Nurhayati", jabatan: "Kepala Desa", telepon: "0812-3456-7890", status: "Aktif", foto: "https://chatgpt.com/backend-api/estuary/content?id=file_00000000663c81f682b3da7e48f57773&ts=496132&p=fs&cid=1&sig=43625c685719e298c3ce50f7a737ca2e65f06e9c4cb7dcf1913bb551e31e7cdf&v=0" },
   { id: "APR-02", ranking: 2, nama: "Ade Rohmanudden", jabatan: "Sekretaris Desa", telepon: "0813-4567-8901", status: "Aktif", foto: "/aparat_ade.jpg" },
   { id: "APR-03", ranking: 3, nama: "Muhamad Daerobi", jabatan: "Kasi Pemerintahan", telepon: "0814-5678-9012", status: "Aktif", foto: "/aparat_daerobi.jpg" },
   { id: "APR-04", ranking: 4, nama: "Ikawati", jabatan: "Kasi Kesejahteraan", telepon: "0815-6789-0123", status: "Aktif", foto: "/aparat_ikawati.jpg" },
@@ -178,6 +178,7 @@ export const getInitialAparatData = () => {
       const parsed = JSON.parse(storedAparat);
       // Auto-update jika nama aparat kedua tidak sama dengan "Ade Rohmanudden" atau ada foto yang menggunakan unsplash/PNG
       if (
+        (parsed[0] && parsed[0].nama !== "Hj. Nurhayati") ||
         (parsed[1] && parsed[1].nama !== "Ade Rohmanudden") ||
         parsed.some(aparat => aparat.foto.includes("unsplash.com") || aparat.foto.endsWith(".png"))
       ) {
