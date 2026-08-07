@@ -109,7 +109,7 @@ export const initialLaporanData = [
 
 // 3. Aparat Pemerintahan Data (14 Aparat Desa Lengkap dari Struktur Resmi)
 export const initialAparatData = [
-  { id: "APR-01", ranking: 1, nama: "Hj. Nurhayati", jabatan: "Kepala Desa", telepon: "0812-3456-7890", status: "Aktif", foto: "https://chatgpt.com/backend-api/estuary/content?id=file_00000000663c81f682b3da7e48f57773&ts=496132&p=fs&cid=1&sig=43625c685719e298c3ce50f7a737ca2e65f06e9c4cb7dcf1913bb551e31e7cdf&v=0" },
+  { id: "APR-01", ranking: 1, nama: "Hj. Nurhayati", jabatan: "Kepala Desa", telepon: "0812-3456-7890", status: "Aktif", foto: "/aparat_nurhayati.jpg" },
   { id: "APR-02", ranking: 2, nama: "Ade Rohmanudden", jabatan: "Sekretaris Desa", telepon: "0813-4567-8901", status: "Aktif", foto: "/aparat_ade.jpg" },
   { id: "APR-03", ranking: 3, nama: "Muhamad Daerobi", jabatan: "Kasi Pemerintahan", telepon: "0814-5678-9012", status: "Aktif", foto: "/aparat_daerobi.jpg" },
   { id: "APR-04", ranking: 4, nama: "Ikawati", jabatan: "Kasi Kesejahteraan", telepon: "0815-6789-0123", status: "Aktif", foto: "/aparat_ikawati.jpg" },
