@@ -3,17 +3,10 @@ import { Quote, ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useTheme } from "../../context/ThemeContext";
 
+import { sambutanData } from "../../data/sambutanData";
+
 const Sambutan = () => {
   const { isDark } = useTheme();
-
-  const sambutanData = {
-    name: "Hj. Irmayani, S.H.",
-    position: "Kepala Desa Sukamanah",
-    photo: "https://cdn.digitaldesa.com/uploads/profil/32.01.26.2007/staff/3dd608cda6e6695788c30419ea37aa55.jpg",
-    message:
-      "Assalamu’alaikum Warahmatullahi Wabarakatuh,\nSalam Sejahtera bagi kita semua,\nSampurasun!\n\nPuji syukur kita panjatkan ke hadirat Allah SWT, Tuhan Yang Maha Esa, atas segala rahmat dan karunia-Nya sehingga website resmi Desa Sukamanah, Kecamatan Megamendung, kini hadir sebagai jendela informasi digital bagi seluruh masyarakat dan khalayak luas.\n\nDi era digitalisasi saat ini, keterbukaan informasi publik adalah sebuah keharusan. Website ini merupakan wujud komitmen Pemerintah Desa Sukamanah untuk meningkatkan layanan yang transparan, akuntabel, dan inovatif. Kami ingin memastikan bahwa setiap warga, baik yang menetap di desa maupun yang sedang merantau, dapat mengakses informasi mengenai program kerja, tata kelola keuangan desa, hingga potensi pembangunan dengan mudah dan cepat.\n\nDesa Sukamanah bukan sekadar wilayah administratif di kawasan asri Megamendung, melainkan sebuah keluarga besar yang memiliki potensi luar biasa. Melalui platform ini, kami ingin memperkenalkan wajah Sukamanah kepada dunia, sekaligus mempermudah urusan administrasi warga melalui fitur-fitur layanan mandiri yang terus kami kembangkan.\n\nKami menyadari bahwa pembangunan desa tidak akan maksimal tanpa partisipasi aktif dari seluruh elemen masyarakat. Oleh karena itu, kami sangat terbuka terhadap kritik, saran, dan masukan yang membangun demi kemajuan Desa Sukamanah yang Maju, Mandiri, Sejahtera dan Cerdas berlandaskan Iman dan Taqwa.\n\nAkhir kata, selamat menjelajahi website Desa Sukamanah. Semoga media ini bermanfaat bagi kita semua dan menjadi jembatan silaturahmi yang kuat untuk membangun desa yang lebih baik.\n\nWassalamu’alaikum Warahmatullahi Wabarakatuh.",
-    signature: "Hj. Irmayani, S.H.",
-  };
 
   return (
     <section className={`py-16 md:py-20 transition-colors duration-500 ${isDark ? "bg-[#040812] text-white" : "bg-gradient-to-b from-white to-emerald-50/20 text-gray-800"
