@@ -21,15 +21,15 @@ const Hero = () => {
           src={heroData.backgroundImage}
           alt="Pemandangan Alam Desa Sukamanah - Sawah Hijau & Latar Pegunungan"
           className={`absolute min-w-full min-h-full w-auto h-auto top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 object-cover transition-opacity duration-500 ${
-            isDark ? "opacity-40" : "opacity-85"
+            isDark ? "opacity-80" : "opacity-100"
           }`}
         />
         {/* Gradients to merge background with layout */}
         <div
           className={`absolute inset-0 transition-colors duration-500 ${
             isDark
-              ? "bg-gradient-to-b from-[#022c16]/90 via-[#040812]/40 to-[#040812]"
-              : "bg-gradient-to-b from-[#e6f4ea]/80 via-white/40 to-slate-50"
+              ? "bg-gradient-to-b from-[#022c16]/50 via-[#040812]/20 to-[#040812]"
+              : "bg-gradient-to-b from-[#e6f4ea]/30 via-white/10 to-slate-50"
           }`}
         />
         {/* Subtle grid pattern overlay */}
