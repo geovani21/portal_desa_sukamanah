@@ -21,15 +21,15 @@ const Hero = () => {
           src={heroData.backgroundImage}
           alt="Pemandangan Alam Desa Sukamanah - Sawah Hijau & Latar Pegunungan"
           className={`absolute min-w-full min-h-full w-auto h-auto top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 object-cover transition-opacity duration-500 ${
-            isDark ? "opacity-80" : "opacity-100"
+            isDark ? "opacity-55" : "opacity-75"
           }`}
         />
         {/* Gradients to merge background with layout */}
         <div
           className={`absolute inset-0 transition-colors duration-500 ${
             isDark
-              ? "bg-gradient-to-b from-[#022c16]/50 via-[#040812]/20 to-[#040812]"
-              : "bg-gradient-to-b from-[#e6f4ea]/30 via-white/10 to-slate-50"
+              ? "bg-gradient-to-b from-[#022c16]/70 via-[#040812]/30 to-[#040812]"
+              : "bg-gradient-to-b from-[#e6f4ea]/50 via-white/15 to-slate-50"
           }`}
         />
         {/* Subtle grid pattern overlay */}
@@ -64,13 +64,11 @@ const Hero = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" }}
             className={`text-4xl sm:text-5xl md:text-6xl font-black tracking-tight leading-[1.1] ${
-              isDark 
-                ? "text-white drop-shadow-[0_4px_12px_rgba(0,0,0,0.85)]" 
-                : "text-slate-900 drop-shadow-[0_4px_12px_rgba(255,255,255,1)]"
+              isDark ? "text-white" : "text-slate-900"
             }`}
           >
             {heroData.title} <br />
-            <span className="bg-gradient-to-r from-emerald-500 via-teal-400 to-green-600 bg-clip-text text-transparent drop-shadow-sm">
+            <span className="bg-gradient-to-r from-emerald-600 via-teal-500 to-emerald-700 bg-clip-text text-transparent">
               {heroData.titleHighlight}
             </span>
           </motion.h1>
@@ -81,9 +79,7 @@ const Hero = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
             className={`mt-6 text-sm sm:text-base md:text-lg leading-relaxed ${
-              isDark 
-                ? "text-slate-200 drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]" 
-                : "text-slate-800 drop-shadow-[0_2px_8px_rgba(255,255,255,0.95)] font-semibold"
+              isDark ? "text-slate-200" : "text-slate-700 font-semibold"
             }`}
           >
             {heroData.subtext}
@@ -126,16 +122,16 @@ const Hero = () => {
             className="mt-12 sm:mt-16 grid grid-cols-3 gap-4 sm:gap-12 border-t border-slate-700/20 pt-6 w-full max-w-lg"
           >
             <div className="text-center lg:text-left">
-              <p className="text-2xl sm:text-3xl font-extrabold text-emerald-500 drop-shadow-[0_2px_4px_rgba(255,255,255,0.4)]">3</p>
-              <p className={`text-2xs sm:text-xs font-bold mt-1 uppercase tracking-wider ${isDark ? "text-slate-400" : "text-slate-800 drop-shadow-[0_1px_2px_rgba(255,255,255,0.8)]"}`}>Destinasi Utama</p>
+              <p className="text-2xl sm:text-3xl font-extrabold text-emerald-500">3</p>
+              <p className={`text-2xs sm:text-xs font-bold mt-1 uppercase tracking-wider ${isDark ? "text-slate-400" : "text-slate-800"}`}>Destinasi Utama</p>
             </div>
             <div className="text-center lg:text-left border-x border-slate-700/20 px-2 lg:px-4">
-              <p className="text-2xl sm:text-3xl font-extrabold text-emerald-500 drop-shadow-[0_2px_4px_rgba(255,255,255,0.4)]">50K+</p>
-              <p className={`text-2xs sm:text-xs font-bold mt-1 uppercase tracking-wider ${isDark ? "text-slate-400" : "text-slate-800 drop-shadow-[0_1px_2px_rgba(255,255,255,0.8)]"}`}>Pengunjung / Thn</p>
+              <p className="text-2xl sm:text-3xl font-extrabold text-emerald-500">50K+</p>
+              <p className={`text-2xs sm:text-xs font-bold mt-1 uppercase tracking-wider ${isDark ? "text-slate-400" : "text-slate-800"}`}>Pengunjung / Thn</p>
             </div>
             <div className="text-center lg:text-left">
-              <p className="text-2xl sm:text-3xl font-extrabold text-emerald-500 drop-shadow-[0_2px_4px_rgba(255,255,255,0.4)]">4.9</p>
-              <p className={`text-2xs sm:text-xs font-bold mt-1 uppercase tracking-wider ${isDark ? "text-slate-400" : "text-slate-800 drop-shadow-[0_1px_2px_rgba(255,255,255,0.8)]"}`}>Ulasan Bintang 5</p>
+              <p className="text-2xl sm:text-3xl font-extrabold text-emerald-500">4.9</p>
+              <p className={`text-2xs sm:text-xs font-bold mt-1 uppercase tracking-wider ${isDark ? "text-slate-400" : "text-slate-800"}`}>Ulasan Bintang 5</p>
             </div>
           </motion.div>
         </div>
